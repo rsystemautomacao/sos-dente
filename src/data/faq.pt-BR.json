@@ -39,13 +39,13 @@
     {
       "id": 7,
       "question": "Como armazenar um dente quebrado?",
-      "answer": "Colete todos os fragmentos, lave com água limpa, armazene em leite, soro fisiológico ou saliva. Não use água da torneira, álcool ou sabão. Vá ao dentista o quanto antes.",
+      "answer": "Colete todos os fragmentos, lave com água limpa, armazene em leite, soro fisiológico ou saliva (cuspida em um copo). Não use água da torneira, álcool ou sabão. Vá ao dentista o quanto antes.",
       "keywords": ["fragmento", "leite", "soro", "saliva", "armazenamento"]
     },
     {
       "id": 8,
       "question": "Dente permanente saiu, posso recolocar?",
-      "answer": "Sim, para dentes permanentes: segure pela coroa (parte branca), enxágue rapidamente com água (≤10 segundos), tente recolocar no local. Se não conseguir, armazene em leite/soro/saliva e vá ao dentista em até 30 minutos.",
+      "answer": "Sim, para dentes permanentes: segure pela coroa (parte branca), enxágue rapidamente com água (≤10 segundos), tente recolocar no local. Se não conseguir, armazene em leite/soro/saliva (cuspida em um copo) e vá ao dentista em até 30 minutos.",
       "keywords": ["permanente", "recolocar", "coroa", "enxágue", "30 minutos"]
     }
   ]

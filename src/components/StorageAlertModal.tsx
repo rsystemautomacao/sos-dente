@@ -57,7 +57,8 @@ const StorageAlertModal = ({
         return {
           title: '✅ BOM: Armazenamento Adequado!',
           instructions: [
-            <strong>Continue com o {subject} na boca, sem engolir.</strong>,
+            <strong>Mantenha o {subject} na saliva, dentro de um copo.</strong>,
+            `Não deixe o ${subject} na boca da criança: ela pode engolir.`,
             'Não troque por água nem papel.',
             dentist
           ],
@@ -70,7 +71,7 @@ const StorageAlertModal = ({
     }
 
     // Para armazenamento INCORRETO ou desconhecido
-    const keepInMouth = `Se não tiver, mantenha o ${subject} dentro da boca, entre a bochecha e os dentes.`
+    const salivaInCup = `Se não tiver leite nem soro, peça para a pessoa cuspir em um copo e coloque o ${subject} na saliva.`
     const dentist = isAvulsion
       ? <strong>Vá ao dentista em até 30 minutos.</strong>
       : <strong>Procure um dentista com urgência.</strong>
@@ -86,7 +87,7 @@ const StorageAlertModal = ({
         title,
         instructions: [
           <strong>Troque {source} por leite ou soro agora.</strong>,
-          keepInMouth,
+          salivaInCup,
           dentist
         ],
         urgency,
@@ -101,7 +102,7 @@ const StorageAlertModal = ({
           : '⚠️ ATENÇÃO: Armazenamento Desconhecido!',
         instructions: [
           <strong>Coloque o {subject} agora em leite ou soro.</strong>,
-          keepInMouth,
+          salivaInCup,
           dentist
         ],
         urgency,

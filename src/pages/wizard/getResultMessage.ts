@@ -53,7 +53,7 @@ export const getResultMessage = ({
           icon: 'warning',
           urgency: 'Muito Urgente',
           doList: [
-            'Troque a água por leite, soro fisiológico ou saliva, se possível',
+            'Troque a água por leite, soro fisiológico ou saliva (cuspida em um copo), se possível',
             'Leve o fragmento e a pessoa ao dentista com urgência'
           ],
           dontList: [
@@ -81,7 +81,7 @@ export const getResultMessage = ({
           icon: 'warning',
           urgency: 'Urgente',
           doList: [
-            'Coloque o fragmento em leite, soro fisiológico ou saliva antes de sair de casa',
+            'Coloque o fragmento em leite, soro fisiológico ou saliva (cuspida em um copo) antes de sair de casa',
             'Leve ao dentista o quanto antes'
           ],
           dontList: [
@@ -132,7 +132,7 @@ export const getResultMessage = ({
           icon: 'warning',
           urgency: 'Muito Urgente',
           doList: [
-            'Troque a água por leite, soro fisiológico ou saliva, se possível',
+            'Troque a água por leite, soro fisiológico ou saliva (cuspida em um copo), se possível',
             'Vá ao dentista agora'
           ],
           dontList: [
@@ -160,7 +160,7 @@ export const getResultMessage = ({
           icon: 'warning',
           urgency: 'Muito Urgente',
           doList: [
-            'Coloque o dente em leite, soro fisiológico ou saliva antes de sair de casa',
+            'Coloque o dente em leite, soro fisiológico ou saliva (cuspida em um copo) antes de sair de casa',
             'Vá ao dentista imediatamente'
           ],
           dontList: [

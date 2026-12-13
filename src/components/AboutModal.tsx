@@ -13,8 +13,8 @@ const AboutModal = ({ isOpen, onClose }: AboutModalProps) => {
 
   if (!isOpen) return null
 
-  const appVersion = '1.3.0'
-  const lastUpdate = '27 de outubro de 2026'
+  const appVersion = '1.3.1'
+  const lastUpdate = '13 de dezembro de 2026'
   const developer = 'Richard Spanhol'
 
   const handleSecretClick = () => {
@@ -91,7 +91,11 @@ const AboutModal = ({ isOpen, onClose }: AboutModalProps) => {
           </div>
 
           <div className="about-changelog">
-            <h3>Novidades da versão {appVersion} (27/10/2026)</h3>
+            <h3>Novidades da versão {appVersion} (13/12/2026)</h3>
+            <ul>
+              <li>Removida a orientação de guardar o dente na boca; a saliva agora deve ser cuspida em um copo, conforme a diretriz IADT 2020.</li>
+            </ul>
+            <h3>Novidades da versão 1.3.0 (27/10/2026)</h3>
             <ul>
               <li>Seu progresso fica salvo neste aparelho por até 24 horas: se sair para o mapa ou para o relatório, você continua de onde parou.</li>
               <li>Nova opção "Não sei" no tempo do acidente, em onde o dente foi guardado e na pergunta sobre dente mole.</li>
