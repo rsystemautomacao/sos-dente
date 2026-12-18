@@ -480,6 +480,14 @@
     "hospitalMessage": "Isso é uma emergência. Ligue 192 (SAMU) agora.",
     "hospitalConfirm": "Ligar 192 (SAMU)"
   },
+  "emergencyNumbers": {
+    "title": "Números de emergência",
+    "intro": "Escolha o país onde você está para ligar para a emergência médica.",
+    "callAria": "Ligar para {{number}} ({{country}})",
+    "other": "Outro país: tente o 112, que em muitas redes de celular conecta aos serviços locais de emergência.",
+    "disclaimer": "Os números podem mudar. Se puder, confirme o número do seu local.",
+    "close": "Fechar"
+  },
   "babyModal": {
     "title": "Dente de Leite",
     "alert": "Dente de leite: não recoloque na boca.",
@@ -537,6 +545,10 @@
     "p1": "O SOS Dente é um aplicativo desenvolvido para auxiliar pais, professores e profissionais de saúde em situações de emergência envolvendo trauma dentário. Nosso objetivo é fornecer orientações rápidas e precisas para minimizar danos e maximizar as chances de sucesso no tratamento.",
     "p2": "Este app foi criado com foco na acessibilidade e usabilidade, garantindo que qualquer pessoa possa utilizá-lo em momentos de necessidade.",
     "whatsNew": "Novidades da versão {{version}} ({{date}})",
+    "v150": [
+      "Em inglês e espanhol, o botão de emergência agora mostra uma lista de números por país, pois o app não sabe em que país a pessoa está. Em português continua ligando para o SAMU (192).",
+      "A política de privacidade passou a informar que o país de acesso é deduzido do IP (o IP não é guardado)."
+    ],
     "v140": [
       "Novo: o app agora também está disponível em inglês e espanhol. Toque na bandeira no topo da tela para trocar o idioma; o português continua sendo o idioma padrão."
     ],
@@ -599,12 +611,13 @@
       "s2Items": [
         "Como você usa o aplicativo",
         "Tipo de trauma e faixa etária (sem identificação pessoal)",
-        "Tipo de dispositivo (para compatibilidade)"
+        "Tipo de dispositivo (para compatibilidade)",
+        "País de onde você acessa (deduzido do IP no momento do acesso)"
       ],
       "s3Title": "🚫 O que NÃO coletamos:",
       "s3Items": [
         "Nome, CPF, telefone ou qualquer identificação pessoal",
-        "Localização precisa ou endereço IP",
+        "Localização precisa ou o seu endereço IP (ele é usado só para identificar o país e não é guardado)",
         "Local do acidente e observações que você digitar (ficam só no seu aparelho)",
         "Fotos ou informações médicas específicas"
       ],
@@ -617,12 +630,13 @@
       "s2Items": [
         "<b>Dados de uso:</b> Como você navega pelo aplicativo",
         "<b>Informações do trauma:</b> Tipo de trauma, faixa etária (sem identificação pessoal)",
-        "<b>Dados técnicos:</b> Tipo de dispositivo, navegador (para compatibilidade)"
+        "<b>Dados técnicos:</b> Tipo de dispositivo, navegador (para compatibilidade)",
+        "<b>País de acesso:</b> deduzido do IP no momento do acesso (apenas o país é guardado)"
       ],
       "s3Title": "🚫 Dados NÃO Coletados",
       "s3Items": [
         "Nome, CPF, telefone ou qualquer identificação pessoal",
-        "Endereço IP ou localização precisa",
+        "Seu endereço IP (usado só para identificar o país, não é guardado) ou localização precisa",
         "Local do acidente e observações digitadas (ficam só no seu aparelho)",
         "Fotos ou imagens pessoais",
         "Histórico médico ou informações de saúde específicas"
@@ -632,7 +646,8 @@
         "Melhorar a qualidade do atendimento",
         "Identificar padrões de trauma dental",
         "Otimizar o aplicativo para diferentes dispositivos",
-        "Gerar estatísticas para pesquisa médica"
+        "Gerar estatísticas para pesquisa médica",
+        "Saber de quais países o aplicativo é acessado"
       ],
       "s5Title": "🛡️ Segurança",
       "s5Text": "Todos os dados são armazenados de forma segura e criptografada. Você pode solicitar a exclusão dos seus dados a qualquer momento.",

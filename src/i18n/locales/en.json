@@ -410,9 +410,9 @@
     "upaTitle": "Emergency Rooms and Hospitals",
     "upaDesc": "Find nearby emergency units",
     "upaBtn": "Find Emergency Rooms",
-    "samuTitle": "Call SAMU (Brazil)",
+    "samuTitle": "Call emergency services",
     "samuDesc": "In case of emergency",
-    "samuBtn": "Call 192",
+    "samuBtn": "See emergency numbers",
     "finish": "Finish",
     "finishTitle": "Finish Assessment",
     "finishMessage": "Are you sure you want to finish the assessment? You will be taken back to the home page.",
@@ -477,8 +477,16 @@
     "dentalMessage": "This looks like a dental trauma. Let's continue with the questions about the tooth.",
     "dentalConfirm": "Start Dental Assessment",
     "hospitalTitle": "Hospital Emergency Identified",
-    "hospitalMessage": "This is an emergency. Call 192 (SAMU, Brazil) now.",
-    "hospitalConfirm": "Call 192 (SAMU)"
+    "hospitalMessage": "This is an emergency. Call your local emergency number now.",
+    "hospitalConfirm": "See emergency numbers"
+  },
+  "emergencyNumbers": {
+    "title": "Emergency numbers",
+    "intro": "We can't tell which country you are in. Choose yours to call the medical emergency number.",
+    "callAria": "Call {{number}} ({{country}})",
+    "other": "Another country: try 112, which on many mobile networks connects to local emergency services.",
+    "disclaimer": "Numbers can change. If you can, confirm the number for your location.",
+    "close": "Close"
   },
   "babyModal": {
     "title": "Baby Tooth",
@@ -537,6 +545,10 @@
     "p1": "SOS Dente is an app designed to help parents, teachers and health professionals in emergencies involving dental trauma. Our goal is to provide quick, accurate guidance to minimize damage and maximize the chances of successful treatment.",
     "p2": "This app was created with a focus on accessibility and usability, ensuring that anyone can use it in times of need.",
     "whatsNew": "What's new in version {{version}} ({{date}})",
+    "v150": [
+      "In English and Spanish, the emergency button now shows a list of numbers by country, since the app cannot tell which country you are in. In Portuguese it still calls SAMU (192).",
+      "The privacy policy now states that the country of access is inferred from the IP (the IP is not stored)."
+    ],
     "v140": [
       "New: the app is now also available in English and Spanish. Tap the flag at the top of the screen to switch languages; Portuguese remains the default language."
     ],
@@ -599,12 +611,13 @@
       "s2Items": [
         "How you use the app",
         "Type of trauma and age group (without personal identification)",
-        "Device type (for compatibility)"
+        "Device type (for compatibility)",
+        "Country you access from (inferred from the IP at the time of access)"
       ],
       "s3Title": "🚫 What we do NOT collect:",
       "s3Items": [
         "Name, tax ID, phone number or any personal identification",
-        "Precise location or IP address",
+        "Precise location or your IP address (it is only used to identify the country and is not stored)",
         "Accident location and notes you type (they stay only on your device)",
         "Photos or specific medical information"
       ],
@@ -617,12 +630,13 @@
       "s2Items": [
         "<b>Usage data:</b> How you navigate the app",
         "<b>Trauma information:</b> Type of trauma, age group (without personal identification)",
-        "<b>Technical data:</b> Device type, browser (for compatibility)"
+        "<b>Technical data:</b> Device type, browser (for compatibility)",
+        "<b>Country of access:</b> inferred from the IP at the time of access (only the country is stored)"
       ],
       "s3Title": "🚫 Data NOT Collected",
       "s3Items": [
         "Name, tax ID, phone number or any personal identification",
-        "IP address or precise location",
+        "Your IP address (only used to identify the country, not stored) or precise location",
         "Accident location and typed notes (they stay only on your device)",
         "Personal photos or images",
         "Medical history or specific health information"
@@ -632,7 +646,8 @@
         "Improve the quality of care",
         "Identify dental trauma patterns",
         "Optimize the app for different devices",
-        "Generate statistics for medical research"
+        "Generate statistics for medical research",
+        "Know which countries the app is accessed from"
       ],
       "s5Title": "🛡️ Security",
       "s5Text": "All data is stored securely and encrypted. You can request the deletion of your data at any time.",

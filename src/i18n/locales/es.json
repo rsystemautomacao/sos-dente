@@ -410,9 +410,9 @@
     "upaTitle": "Urgencias y hospitales",
     "upaDesc": "Encuentra unidades de urgencias cercanas",
     "upaBtn": "Buscar urgencias",
-    "samuTitle": "Llamar al SAMU (Brasil)",
+    "samuTitle": "Llamar a emergencias",
     "samuDesc": "En caso de emergencia",
-    "samuBtn": "Llamar al 192",
+    "samuBtn": "Ver números de emergencia",
     "finish": "Finalizar",
     "finishTitle": "Finalizar evaluación",
     "finishMessage": "¿Seguro que quieres finalizar la evaluación? Serás redirigido a la página de inicio.",
@@ -477,8 +477,16 @@
     "dentalMessage": "Parece un trauma dental. Vamos a continuar con las preguntas sobre el diente.",
     "dentalConfirm": "Iniciar evaluación dental",
     "hospitalTitle": "Emergencia hospitalaria identificada",
-    "hospitalMessage": "Esto es una emergencia. Llama al 192 (SAMU, Brasil) ahora.",
-    "hospitalConfirm": "Llamar al 192 (SAMU)"
+    "hospitalMessage": "Esto es una emergencia. Llama ahora al número de emergencias de tu país.",
+    "hospitalConfirm": "Ver números de emergencia"
+  },
+  "emergencyNumbers": {
+    "title": "Números de emergencia",
+    "intro": "No podemos saber en qué país estás. Elige el tuyo para llamar a la emergencia médica.",
+    "callAria": "Llamar al {{number}} ({{country}})",
+    "other": "Otro país: prueba el 112, que en muchas redes móviles conecta con los servicios locales de emergencia.",
+    "disclaimer": "Los números pueden cambiar. Si puedes, confirma el número de tu localidad.",
+    "close": "Cerrar"
   },
   "babyModal": {
     "title": "Diente de leche",
@@ -537,6 +545,10 @@
     "p1": "SOS Dente es una aplicación desarrollada para ayudar a padres, profesores y profesionales de la salud en situaciones de emergencia por trauma dental. Nuestro objetivo es ofrecer orientaciones rápidas y precisas para reducir los daños y aumentar las posibilidades de éxito del tratamiento.",
     "p2": "Esta aplicación fue creada con un enfoque en la accesibilidad y la usabilidad, para que cualquier persona pueda usarla en momentos de necesidad.",
     "whatsNew": "Novedades de la versión {{version}} ({{date}})",
+    "v150": [
+      "En inglés y español, el botón de emergencia ahora muestra una lista de números por país, ya que la aplicación no sabe en qué país estás. En portugués sigue llamando al SAMU (192).",
+      "La política de privacidad ahora indica que el país de acceso se deduce de la IP (la IP no se guarda)."
+    ],
     "v140": [
       "Novedad: la aplicación ahora también está disponible en inglés y español. Toca la bandera en la parte superior de la pantalla para cambiar de idioma; el portugués sigue siendo el idioma predeterminado."
     ],
@@ -599,12 +611,13 @@
       "s2Items": [
         "Cómo usas la aplicación",
         "Tipo de trauma y grupo de edad (sin identificación personal)",
-        "Tipo de dispositivo (por compatibilidad)"
+        "Tipo de dispositivo (por compatibilidad)",
+        "País desde el que accedes (deducido de la IP en el momento del acceso)"
       ],
       "s3Title": "🚫 Qué NO recopilamos:",
       "s3Items": [
         "Nombre, documento de identidad, teléfono o cualquier identificación personal",
-        "Ubicación precisa o dirección IP",
+        "Ubicación precisa o tu dirección IP (solo se usa para identificar el país y no se guarda)",
         "Lugar del accidente y observaciones que escribas (se quedan solo en tu dispositivo)",
         "Fotos o información médica específica"
       ],
@@ -617,12 +630,13 @@
       "s2Items": [
         "<b>Datos de uso:</b> Cómo navegas por la aplicación",
         "<b>Información del trauma:</b> Tipo de trauma, grupo de edad (sin identificación personal)",
-        "<b>Datos técnicos:</b> Tipo de dispositivo, navegador (por compatibilidad)"
+        "<b>Datos técnicos:</b> Tipo de dispositivo, navegador (por compatibilidad)",
+        "<b>País de acceso:</b> deducido de la IP en el momento del acceso (solo se guarda el país)"
       ],
       "s3Title": "🚫 Datos que NO se recopilan",
       "s3Items": [
         "Nombre, documento de identidad, teléfono o cualquier identificación personal",
-        "Dirección IP o ubicación precisa",
+        "Tu dirección IP (solo se usa para identificar el país, no se guarda) o ubicación precisa",
         "Lugar del accidente y observaciones escritas (se quedan solo en tu dispositivo)",
         "Fotos o imágenes personales",
         "Historial médico o información de salud específica"
@@ -632,7 +646,8 @@
         "Mejorar la calidad de la atención",
         "Identificar patrones de trauma dental",
         "Optimizar la aplicación para distintos dispositivos",
-        "Generar estadísticas para la investigación médica"
+        "Generar estadísticas para la investigación médica",
+        "Saber desde qué países se accede a la aplicación"
       ],
       "s5Title": "🛡️ Seguridad",
       "s5Text": "Todos los datos se almacenan de forma segura y cifrada. Puedes solicitar la eliminación de tus datos en cualquier momento.",

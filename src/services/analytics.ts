@@ -10,7 +10,16 @@ export interface AnalyticsEvent {
   userAgent: string
   ipAddress?: string
   location?: string
+  /** País (ISO, ex.: 'BR') definido pelo servidor a partir do IP. O IP em si nunca é guardado. */
+  country?: string | null
   synced?: boolean // Adicionado para controlar sincronização
+}
+
+export interface CountryAccess {
+  /** Código ISO do país ('BR'), ou 'unknown' quando não foi possível identificar */
+  country: string
+  accesses: number
+  events: number
 }
 
 // Configuração da API (MESMO DOMÍNIO!)
@@ -310,6 +319,23 @@ class AnalyticsService {
     logger.log('📊 Fallback para dados locais')
     this.loadEvents()
     return [...this.events]
+  }
+
+  // Acessos por país (visitas ao app, cada sessionId conta uma vez), calculado no servidor
+  async getCountryAccess(params?: { startDate?: Date; endDate?: Date }): Promise<CountryAccess[]> {
+    try {
+      const url = new URL(`${this.getApiUrl()}/api/analytics/events`)
+      url.searchParams.set('view', 'countries')
+      if (params?.startDate) url.searchParams.set('startDate', params.startDate.toISOString())
+      if (params?.endDate)   url.searchParams.set('endDate',   params.endDate.toISOString())
+
+      const response = await fetch(url.toString(), { headers: { 'Content-Type': 'application/json' } })
+      if (response.ok) return await response.json()
+      logger.error('Servidor retornou erro nos acessos por país:', response.status)
+    } catch (error) {
+      logger.error('Erro ao buscar acessos por país:', error)
+    }
+    return []
   }
 
   // Recarregar dados do localStorage

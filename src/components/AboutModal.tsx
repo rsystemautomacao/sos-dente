@@ -12,6 +12,7 @@ interface AboutModalProps {
 // Versões publicadas, da mais nova para a mais antiga. As datas ficam em formato
 // ISO e são exibidas no formato do idioma atual (no português: 18/12/2026).
 const RELEASES = [
+  { version: '1.5.0', date: '2026-12-18', notesKey: 'about.v150' },
   { version: '1.4.0', date: '2026-12-18', notesKey: 'about.v140' },
   { version: '1.3.1', date: '2026-12-13', notesKey: 'about.v131' },
   { version: '1.3.0', date: '2026-10-27', notesKey: 'about.v130' }

@@ -9,6 +9,7 @@ import PrivacyConsentModal from './components/PrivacyConsentModal'
 import Home from './pages/Home'
 import Wizard from './pages/Wizard'
 import { useScrollToTop } from './hooks/useScrollToTop'
+import analytics from './services/analytics'
 
 // Rotas pesadas carregadas apenas quando acessadas
 const FAQ       = lazy(() => import('./pages/FAQ'))
@@ -36,6 +37,9 @@ function App() {
   const handlePrivacyAccept = () => {
     localStorage.setItem('sos_dente_privacy_consent', 'true')
     setShowPrivacyConsent(false)
+    // O acesso inicial foi registrado antes do aceite (e por isso não foi enviado).
+    // Registra de novo agora, para este acesso também aparecer na contagem por país.
+    analytics.trackPageView(window.location.pathname)
   }
 
   const handlePrivacyDecline = () => {

@@ -15,7 +15,8 @@ import {
 } from '@tabler/icons-react'
 import Button from '../components/Button'
 import ConfirmModal from '../components/ConfirmModal'
-import analytics, { AnalyticsEvent } from '../services/analytics'
+import analytics, { AnalyticsEvent, CountryAccess } from '../services/analytics'
+import { countryName } from '../constants/emergencyNumbers'
 
 interface AnalyticsData {
   id: string
@@ -53,6 +54,7 @@ const Dashboard = () => {
     completed: null
   })
   const [isLoading, setIsLoading] = useState(true)
+  const [countryAccess, setCountryAccess] = useState<CountryAccess[]>([])
   const [tablePage, setTablePage] = useState(0)
   const TABLE_PAGE_SIZE = TABLE.PAGE_SIZE
   const [showConfirmModal, setShowConfirmModal] = useState(false)
@@ -204,6 +206,19 @@ const Dashboard = () => {
     // em silêncio, pois só refiltrava os dados já carregados.
   }, [filters.dateRange.start, filters.dateRange.end])
 
+  // Acessos por país: calculado no servidor (não depende do limite de eventos baixados)
+  const loadCountryAccess = useCallback(async () => {
+    const rows = await analytics.getCountryAccess({
+      startDate: startOfDay(filters.dateRange.start),
+      endDate: endOfDay(filters.dateRange.end),
+    })
+    if (isMounted.current) setCountryAccess(rows)
+  }, [filters.dateRange.start, filters.dateRange.end])
+
+  useEffect(() => {
+    loadCountryAccess()
+  }, [loadCountryAccess])
+
   const applyFilters = useCallback(() => {
     logger.log('Aplicando filtros...', { analyticsDataLength: analyticsData.length, filters })
 
@@ -276,6 +291,7 @@ const Dashboard = () => {
       setAnalyticsData(dashboardData)
       setIsLoading(false)
       setTablePage(0)
+      loadCountryAccess()
 
       if (!isMounted.current) return
       setMessageText('Dados atualizados com sucesso!')
@@ -336,6 +352,20 @@ const Dashboard = () => {
   const uniqueUsers = useMemo(() => {
     return new Set(filteredData.map(item => item.sessionId)).size
   }, [filteredData])
+
+  const countryRows = useMemo(() => {
+    const total = countryAccess.reduce((sum, row) => sum + row.accesses, 0)
+    return countryAccess.map(row => ({
+      ...row,
+      name: row.country === 'unknown' ? 'Não identificado' : `${countryName(row.country, 'pt-BR')} (${row.country})`,
+      share: total > 0 ? Math.round((row.accesses / total) * 100) : 0,
+    }))
+  }, [countryAccess])
+
+  const totalCountryAccesses = useMemo(
+    () => countryAccess.reduce((sum, row) => sum + row.accesses, 0),
+    [countryAccess]
+  )
 
   const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884D8']
 
@@ -655,6 +685,40 @@ const Dashboard = () => {
             </LineChart>
           </ResponsiveContainer>
         </div>
+      </div>
+
+      {/* Acessos por país (deduzido do IP no servidor; o IP não é guardado) */}
+      <div className="dashboard-table dashboard-countries">
+        <h3>Acessos por País ({totalCountryAccesses} acessos)</h3>
+        <p className="dashboard-countries-note">
+          Cada visita ao aplicativo conta uma vez. Só entram visitas de quem aceitou a política de
+          privacidade. O país é deduzido do IP no momento do acesso; o IP não é guardado.
+          Acessos anteriores a esta função aparecem como "Não identificado".
+        </p>
+        {countryRows.length === 0 ? (
+          <p className="dashboard-countries-empty">Nenhum acesso registrado no período.</p>
+        ) : (
+          <div className="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>País</th>
+                  <th>Acessos</th>
+                  <th>%</th>
+                </tr>
+              </thead>
+              <tbody>
+                {countryRows.map(row => (
+                  <tr key={row.country}>
+                    <td>{row.name}</td>
+                    <td>{row.accesses}</td>
+                    <td>{row.share}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
 
       {/* Tabela de Dados */}

@@ -31,6 +31,44 @@ async function connectToMongoDB() {
   }
 }
 
+// Código ISO do país (ex.: 'BR') vindo da borda da Vercel; null se indisponível
+// (desenvolvimento local, proxy sem o cabeçalho, país desconhecido 'XX').
+export function paisDaRequisicao(req) {
+  const bruto = req.headers && req.headers['x-vercel-ip-country'];
+  const codigo = String(Array.isArray(bruto) ? bruto[0] : bruto || '').trim().toUpperCase();
+  return /^[A-Z]{2}$/.test(codigo) && codigo !== 'XX' ? codigo : null;
+}
+
+// Acessos por país: cada visita ao app (sessionId) conta uma vez. Visitas ao próprio
+// painel (/dashboard) ficam de fora, para o orientador não inflar o número.
+export function pipelineAcessosPorPais(startDate, endDate) {
+  const match = {};
+  if (startDate || endDate) {
+    match.timestamp = {};
+    if (startDate) match.timestamp.$gte = new Date(startDate).toISOString();
+    if (endDate) match.timestamp.$lte = new Date(endDate).toISOString();
+  }
+  return [
+    { $match: match },
+    {
+      $group: {
+        _id: '$sessionId',
+        country: { $max: '$country' },
+        events: { $sum: 1 },
+        isAdmin: {
+          $max: {
+            $cond: [{ $and: [{ $eq: ['$eventType', 'page_view'] }, { $eq: ['$data.page', '/dashboard'] }] }, 1, 0],
+          },
+        },
+      },
+    },
+    { $match: { isAdmin: 0 } },
+    { $group: { _id: { $ifNull: ['$country', 'unknown'] }, accesses: { $sum: 1 }, events: { $sum: '$events' } } },
+    { $sort: { accesses: -1, _id: 1 } },
+    { $project: { _id: 0, country: '$_id', accesses: 1, events: 1 } },
+  ];
+}
+
 export default async function handler(req, res) {
   console.log('🚀 API Route chamada:', req.method, req.url);
   
@@ -71,8 +109,14 @@ export default async function handler(req, res) {
       }
 
       event.receivedAt = new Date().toISOString();
-      // Removido captura automática de IP para conformidade LGPD
-      // event.ipAddress = req.headers['x-forwarded-for'] || req.connection.remoteAddress;
+
+      // O IP NUNCA é gravado (LGPD). Descartamos qualquer valor que o cliente envie
+      // e guardamos apenas o código do PAÍS, que a própria Vercel deduz do IP no
+      // momento do acesso (cabeçalho x-vercel-ip-country). Valor enviado pelo
+      // cliente é ignorado, para ninguém forjar o país.
+      delete event.ipAddress;
+      delete event.location;
+      event.country = paisDaRequisicao(req);
       
       const result = await database.collection('analytics_events').insertOne(event);
       
@@ -94,6 +138,13 @@ export default async function handler(req, res) {
         startDate,
         endDate 
       } = req.query;
+
+      if (req.query.view === 'countries') {
+        const porPais = await database.collection('analytics_events')
+          .aggregate(pipelineAcessosPorPais(startDate, endDate))
+          .toArray();
+        return res.json(porPais);
+      }
 
       const filter = {};
       

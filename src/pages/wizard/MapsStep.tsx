@@ -7,6 +7,8 @@ import Card from '../../components/Card'
 import Button from '../../components/Button'
 import CustomImage from '../../components/CustomImage'
 import ConfirmModal from '../../components/ConfirmModal'
+import EmergencyCallModal from '../../components/EmergencyCallModal'
+import { getCurrentLanguage } from '../../i18n'
 import FixedBottomButtons from '../../components/FixedBottomButtons'
 import { openNearbyDentists, openNearbyUPAs, isIOS } from '../../services/maps'
 import { generateTraumaPDF, TraumaData } from '../../services/pdfGenerator'
@@ -35,6 +37,7 @@ const MapsStep = () => {
   const [isLoadingPDF, setIsLoadingPDF] = useState(false)
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null)
   const [showConfirmModal, setShowConfirmModal] = useState(false)
+  const [showEmergencyNumbers, setShowEmergencyNumbers] = useState(false)
 
   // URLs de preview geradas uma única vez e revogadas no cleanup
   const photoUrls = useMemo(
@@ -61,7 +64,13 @@ const MapsStep = () => {
   }
 
   const handleCallSAMU = () => {
-    window.open('tel:192', '_self')
+    // Português: o app é brasileiro, disca o SAMU direto (como sempre).
+    // Outros idiomas: não dá para saber o país, então a pessoa escolhe o número.
+    if (getCurrentLanguage() === 'pt') {
+      window.open('tel:192', '_self')
+    } else {
+      setShowEmergencyNumbers(true)
+    }
   }
 
   const handleFinish = () => {
@@ -353,6 +362,11 @@ const MapsStep = () => {
          confirmText={t('maps.finishConfirm')}
          cancelText={t('common.cancel')}
          icon={<IconHome size={48} />}
+       />
+
+       <EmergencyCallModal
+         isOpen={showEmergencyNumbers}
+         onClose={() => setShowEmergencyNumbers(false)}
        />
        
        <FixedBottomButtons showBackButton={false} />

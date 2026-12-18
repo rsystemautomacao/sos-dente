@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import { useTranslation, Trans } from 'react-i18next'
 import { IconTool, IconBuildingHospital, IconX, IconCheck, IconAlertTriangle, IconBrain, IconHeart, IconEye, IconArrowLeft } from '@tabler/icons-react'
 import ConfirmModal from './ConfirmModal'
+import EmergencyCallModal from './EmergencyCallModal'
+import { getCurrentLanguage } from '../i18n'
 import useWizardStore, { hasWizardProgress } from '../store/useWizardStore'
 
 interface EmergencyChecklistProps {
@@ -28,6 +30,7 @@ const EmergencyChecklist = ({ isOpen, onClose }: EmergencyChecklistProps) => {
   const [answers, setAnswers] = useState<Record<string, 'dental' | 'hospital' | 'neutral'>>({})
   const [showDentalConfirm, setShowDentalConfirm] = useState(false)
   const [showHospitalConfirm, setShowHospitalConfirm] = useState(false)
+  const [showEmergencyNumbers, setShowEmergencyNumbers] = useState(false)
 
   // Reset checklist when modal opens
   useEffect(() => {
@@ -125,8 +128,13 @@ const EmergencyChecklist = ({ isOpen, onClose }: EmergencyChecklistProps) => {
 
   const handleHospitalConfirm = () => {
     setShowHospitalConfirm(false)
-    handleClose()
-    window.open('tel:192', '_self')
+    if (getCurrentLanguage() === 'pt') {
+      handleClose()
+      window.open('tel:192', '_self')
+    } else {
+      // Sem saber o país, a pessoa escolhe o número numa lista
+      setShowEmergencyNumbers(true)
+    }
   }
 
   const resetChecklist = () => {
@@ -134,6 +142,7 @@ const EmergencyChecklist = ({ isOpen, onClose }: EmergencyChecklistProps) => {
     setAnswers({})
     setShowDentalConfirm(false)
     setShowHospitalConfirm(false)
+    setShowEmergencyNumbers(false)
   }
 
   if (!isOpen) return null
@@ -230,6 +239,11 @@ const EmergencyChecklist = ({ isOpen, onClose }: EmergencyChecklistProps) => {
         message={<strong>{t('emergency.hospitalMessage')}</strong>}
         confirmText={t('emergency.hospitalConfirm')}
         cancelText={t('common.cancel')}
+      />
+
+      <EmergencyCallModal
+        isOpen={showEmergencyNumbers}
+        onClose={() => setShowEmergencyNumbers(false)}
       />
     </>
   )
