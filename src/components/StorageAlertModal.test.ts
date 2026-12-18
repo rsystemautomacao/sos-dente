@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import '../i18n'
 import StorageAlertModal from './StorageAlertModal'
 
 // Diretriz IADT 2020 (Fouad et al., Dent Traumatol 2020;36:331-342): o dente/fragmento

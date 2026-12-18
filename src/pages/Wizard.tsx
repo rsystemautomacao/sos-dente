@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import useWizardStore from '../store/useWizardStore'
 import analytics from '../services/analytics'
 import Stepper from '../components/Stepper'
@@ -15,18 +16,9 @@ import MapsStep from './wizard/MapsStep'
 const Wizard = () => {
   const { currentStep, totalSteps, setCurrentStep } = useWizardStore()
   const navigate = useNavigate()
+  const { t } = useTranslation()
 
-  const steps = [
-    'Início',
-    'Idade',
-    'Sexo',
-    'Tipo de Dente',
-    'Tipo de Trauma',
-    'Perguntas Específicas',
-    'Orientações',
-    'Dados',
-    'Localização'
-  ]
+  const steps = t('wizard.steps', { returnObjects: true }) as unknown as string[]
 
   useEffect(() => {
     // Não reseta o progresso aqui: o progresso é salvo automaticamente

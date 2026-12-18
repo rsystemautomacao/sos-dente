@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { IconHelp } from '@tabler/icons-react'
 import useWizardStore, { StorageMethod } from '../../store/useWizardStore'
 import Card from '../../components/Card'
@@ -9,6 +10,7 @@ import BabyToothModal from '../../components/BabyToothModal'
 import FixedBottomButtons from '../../components/FixedBottomButtons'
 
 const TraumaQuestionsStep = () => {
+  const { t } = useTranslation()
   const { ageGroup, toothType, traumaType, setFoundPiece, setFoundTooth, setIsLoose, setHasBleeding, setStorageMethod, setCurrentStep } = useWizardStore()
   const [currentQuestion, setCurrentQuestion] = useState<'found' | 'storage' | null>(null)
   const [showStorageAlert, setShowStorageAlert] = useState(false)
@@ -93,13 +95,13 @@ const TraumaQuestionsStep = () => {
     if (currentQuestion === null) {
       return (
         <div className="question-section">
-          <h3 className="question-title">Você encontrou o pedaço do dente?</h3>
+          <h3 className="question-title">{t('questions.foundPiece')}</h3>
           <div className="button-group">
             <Button variant="primary" size="lg" onClick={() => handleFoundPiece(true)}>
-              Sim
+              {t('common.yes')}
             </Button>
             <Button variant="primary" size="lg" onClick={() => handleFoundPiece(false)}>
-              Não
+              {t('common.no')}
             </Button>
           </div>
         </div>
@@ -109,33 +111,33 @@ const TraumaQuestionsStep = () => {
     if (currentQuestion === 'storage') {
       return (
         <div className="question-section">
-          <h3 className="question-title">Onde guardou o pedaço?</h3>
+          <h3 className="question-title">{t('questions.storagePiece')}</h3>
           <div className="storage-options">
             <Card className="storage-option" onClick={() => handleStorageSelect('milk')}>
-              <CustomImage type="milk" size={40} className="storage-image" alt="Leite" />
-              <h4>Leite</h4>
+              <CustomImage type="milk" size={40} className="storage-image" alt={t('questions.milk')} />
+              <h4>{t('questions.milk')}</h4>
             </Card>
             <Card className="storage-option" onClick={() => handleStorageSelect('saline')}>
-              <CustomImage type="saline" size={40} className="storage-image" alt="Soro" />
-              <h4>Soro</h4>
+              <CustomImage type="saline" size={40} className="storage-image" alt={t('questions.saline')} />
+              <h4>{t('questions.saline')}</h4>
             </Card>
             <Card className="storage-option" onClick={() => handleStorageSelect('saliva')}>
-              <CustomImage type="saliva" size={40} className="storage-image" alt="Saliva" />
-              <h4>Saliva</h4>
+              <CustomImage type="saliva" size={40} className="storage-image" alt={t('questions.saliva')} />
+              <h4>{t('questions.saliva')}</h4>
             </Card>
             <Card className="storage-option" onClick={() => handleStorageSelect('water')}>
-              <CustomImage type="water" size={40} className="storage-image" alt="Água" />
-              <h4>Água</h4>
+              <CustomImage type="water" size={40} className="storage-image" alt={t('questions.water')} />
+              <h4>{t('questions.water')}</h4>
             </Card>
             <Card className="storage-option" onClick={() => handleStorageSelect('paper')}>
-              <CustomImage type="paper" size={40} className="storage-image" alt="Papel/Pano" />
-              <h4>Papel/Pano</h4>
+              <CustomImage type="paper" size={40} className="storage-image" alt={t('questions.paper')} />
+              <h4>{t('questions.paper')}</h4>
             </Card>
             <Card className="storage-option" onClick={() => handleStorageSelect('unknown')}>
               <div className="storage-image storage-image--unknown">
                 <IconHelp size={28} />
               </div>
-              <h4>Não sei</h4>
+              <h4>{t('common.dontKnow')}</h4>
             </Card>
           </div>
         </div>
@@ -147,13 +149,13 @@ const TraumaQuestionsStep = () => {
     if (currentQuestion === null) {
       return (
         <div className="question-section">
-          <h3 className="question-title">Você encontrou o dente?</h3>
+          <h3 className="question-title">{t('questions.foundTooth')}</h3>
           <div className="button-group">
             <Button variant="primary" size="lg" onClick={() => handleFoundTooth(true)}>
-              Sim
+              {t('common.yes')}
             </Button>
             <Button variant="primary" size="lg" onClick={() => handleFoundTooth(false)}>
-              Não
+              {t('common.no')}
             </Button>
           </div>
         </div>
@@ -163,33 +165,33 @@ const TraumaQuestionsStep = () => {
     if (currentQuestion === 'storage') {
       return (
         <div className="question-section">
-          <h3 className="question-title">Onde foi armazenado?</h3>
+          <h3 className="question-title">{t('questions.storageTooth')}</h3>
           <div className="storage-options">
             <Card className="storage-option" onClick={() => handleStorageSelect('milk')}>
-              <CustomImage type="milk" size={40} className="storage-image" alt="Leite" />
-              <h4>Leite</h4>
+              <CustomImage type="milk" size={40} className="storage-image" alt={t('questions.milk')} />
+              <h4>{t('questions.milk')}</h4>
             </Card>
             <Card className="storage-option" onClick={() => handleStorageSelect('saliva')}>
-              <CustomImage type="saliva" size={40} className="storage-image" alt="Saliva" />
-              <h4>Saliva</h4>
+              <CustomImage type="saliva" size={40} className="storage-image" alt={t('questions.saliva')} />
+              <h4>{t('questions.saliva')}</h4>
             </Card>
             <Card className="storage-option" onClick={() => handleStorageSelect('saline')}>
-              <CustomImage type="saline" size={40} className="storage-image" alt="Soro" />
-              <h4>Soro</h4>
+              <CustomImage type="saline" size={40} className="storage-image" alt={t('questions.saline')} />
+              <h4>{t('questions.saline')}</h4>
             </Card>
             <Card className="storage-option" onClick={() => handleStorageSelect('water')}>
-              <CustomImage type="water" size={40} className="storage-image" alt="Água" />
-              <h4>Água</h4>
+              <CustomImage type="water" size={40} className="storage-image" alt={t('questions.water')} />
+              <h4>{t('questions.water')}</h4>
             </Card>
             <Card className="storage-option" onClick={() => handleStorageSelect('paper')}>
-              <CustomImage type="paper" size={40} className="storage-image" alt="Papel/Pano" />
-              <h4>Papel/Pano</h4>
+              <CustomImage type="paper" size={40} className="storage-image" alt={t('questions.paper')} />
+              <h4>{t('questions.paper')}</h4>
             </Card>
             <Card className="storage-option" onClick={() => handleStorageSelect('unknown')}>
               <div className="storage-image storage-image--unknown">
                 <IconHelp size={28} />
               </div>
-              <h4>Não sei</h4>
+              <h4>{t('common.dontKnow')}</h4>
             </Card>
           </div>
         </div>
@@ -200,17 +202,17 @@ const TraumaQuestionsStep = () => {
   const renderLuxationQuestions = () => {
     return (
       <div className="question-section">
-        <h3 className="question-title">O dente está mole ou deslocado?</h3>
+        <h3 className="question-title">{t('questions.loose')}</h3>
         <div className="button-group">
           <Button variant="primary" size="lg" onClick={() => handleIsLoose(true)}>
-            Sim
+            {t('common.yes')}
           </Button>
           <Button variant="primary" size="lg" onClick={() => handleIsLoose(false)}>
-            Não
+            {t('common.no')}
           </Button>
           {/* "Não sei" é tratado como "Sim" (mais cautela) */}
           <Button variant="primary" size="lg" onClick={() => handleIsLoose(true)}>
-            Não sei
+            {t('common.dontKnow')}
           </Button>
         </div>
       </div>
@@ -220,13 +222,13 @@ const TraumaQuestionsStep = () => {
   const renderBleedingQuestions = () => {
     return (
       <div className="question-section">
-        <h3 className="question-title">Há sangramento?</h3>
+        <h3 className="question-title">{t('questions.bleeding')}</h3>
         <div className="button-group">
           <Button variant="primary" size="lg" onClick={() => handleHasBleeding(true)}>
-            Sim
+            {t('common.yes')}
           </Button>
           <Button variant="primary" size="lg" onClick={() => handleHasBleeding(false)}>
-            Não
+            {t('common.no')}
           </Button>
         </div>
       </div>
@@ -246,21 +248,21 @@ const TraumaQuestionsStep = () => {
       case 'other':
         return (
           <div className="question-section">
-            <h3 className="question-title">Avaliação Necessária</h3>
+            <h3 className="question-title">{t('questions.otherTitle')}</h3>
             <Button variant="primary" size="lg" onClick={handleContinue}>
-              Continuar
+              {t('common.continue')}
             </Button>
           </div>
         )
       default:
-        return <div>Erro: Tipo de trauma não selecionado</div>
+        return <div>{t('questions.noType')}</div>
     }
   }
 
   return (
     <div className="step-container">
       <div className="step-header">
-        <h2 className="step-title">Perguntas Específicas</h2>
+        <h2 className="step-title">{t('questions.title')}</h2>
       </div>
 
       {renderQuestions()}

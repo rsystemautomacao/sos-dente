@@ -6668,3 +6668,96 @@ body {
   color: var(--color-text-secondary);
   line-height: 1.5;
 }
+
+/* ===== Seletor de idioma (bandeiras) ===== */
+.lang-switcher {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.lang-switcher-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--spacing-2);
+  border-radius: var(--border-radius);
+  transition: background-color 0.2s ease;
+}
+
+.lang-switcher-button:hover,
+.lang-switcher-button:focus-visible {
+  background-color: var(--color-background-secondary);
+}
+
+.lang-flag {
+  display: block;
+  width: 28px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.lang-switcher-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 1100;
+  min-width: 10rem;
+  margin: 0;
+  padding: var(--spacing-3);
+  list-style: none;
+  color: var(--color-text-primary);
+  background: var(--color-background, #fff);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+.lang-switcher-option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.5rem 0.625rem;
+  background: none;
+  border: none;
+  border-radius: var(--border-radius);
+  color: var(--color-text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lang-switcher-option:hover,
+.lang-switcher-option:focus-visible {
+  background-color: var(--color-background-secondary);
+}
+
+.lang-switcher-option.selected {
+  font-weight: 600;
+  background-color: var(--color-background-secondary);
+}
+
+/* Seletor de idioma dentro do aviso de privacidade (primeira abertura do app) */
+.privacy-consent-header {
+  position: relative;
+}
+
+.privacy-consent-lang {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+}
+
+.privacy-consent-lang .lang-switcher-button {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.privacy-consent-lang .lang-switcher-button:hover,
+.privacy-consent-lang .lang-switcher-button:focus-visible {
+  background-color: rgba(255, 255, 255, 0.4);
+}

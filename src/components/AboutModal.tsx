@@ -1,20 +1,35 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { IconX, IconCode, IconCalendar, IconUser, IconHeart } from '@tabler/icons-react'
 import Button from './Button'
+import { getCurrentLocaleTag } from '../i18n'
 
 interface AboutModalProps {
   isOpen: boolean
   onClose: () => void
 }
 
+// Versões publicadas, da mais nova para a mais antiga. As datas ficam em formato
+// ISO e são exibidas no formato do idioma atual (no português: 18/12/2026).
+const RELEASES = [
+  { version: '1.4.0', date: '2026-12-18', notesKey: 'about.v140' },
+  { version: '1.3.1', date: '2026-12-13', notesKey: 'about.v131' },
+  { version: '1.3.0', date: '2026-10-27', notesKey: 'about.v130' }
+]
+
 const AboutModal = ({ isOpen, onClose }: AboutModalProps) => {
+  const { t } = useTranslation()
   const [clickCount, setClickCount] = useState(0)
   const [showSecretMessage, setShowSecretMessage] = useState(false)
 
   if (!isOpen) return null
 
-  const appVersion = '1.3.1'
-  const lastUpdate = '13 de dezembro de 2026'
+  const locale = getCurrentLocaleTag()
+  const [latest] = RELEASES
+  const appVersion = latest.version
+  const formatDate = (iso: string, options: Intl.DateTimeFormatOptions) =>
+    new Date(`${iso}T12:00:00`).toLocaleDateString(locale, options)
+  const lastUpdate = formatDate(latest.date, { day: 'numeric', month: 'long', year: 'numeric' })
   const developer = 'Richard Spanhol'
 
   const handleSecretClick = () => {
@@ -41,7 +56,7 @@ const AboutModal = ({ isOpen, onClose }: AboutModalProps) => {
           <div className="about-modal-icon">
             <IconHeart size={32} />
           </div>
-          <h2 className="about-modal-title">Sobre o SOS Dente</h2>
+          <h2 className="about-modal-title">{t('about.title')}</h2>
         </div>
 
         <div className="about-modal-body">
@@ -51,7 +66,7 @@ const AboutModal = ({ isOpen, onClose }: AboutModalProps) => {
                 <IconCode size={20} />
               </div>
               <div className="about-info-content">
-                <span className="about-info-label">Versão do App:</span>
+                <span className="about-info-label">{t('about.versionLabel')}</span>
                 <span className="about-info-value">{appVersion}</span>
               </div>
             </div>
@@ -61,7 +76,7 @@ const AboutModal = ({ isOpen, onClose }: AboutModalProps) => {
                 <IconCalendar size={20} />
               </div>
               <div className="about-info-content">
-                <span className="about-info-label">Última Atualização:</span>
+                <span className="about-info-label">{t('about.updateLabel')}</span>
                 <span className="about-info-value">{lastUpdate}</span>
               </div>
             </div>
@@ -71,37 +86,33 @@ const AboutModal = ({ isOpen, onClose }: AboutModalProps) => {
                 <IconUser size={20} />
               </div>
               <div className="about-info-content">
-                <span className="about-info-label">Desenvolvedor:</span>
+                <span className="about-info-label">{t('about.developerLabel')}</span>
                 <span className="about-info-value">{developer}</span>
               </div>
             </div>
           </div>
 
           <div className="about-description">
-            <p>
-              O SOS Dente é um aplicativo desenvolvido para auxiliar pais, professores e profissionais 
-              de saúde em situações de emergência envolvendo trauma dentário. Nosso objetivo é 
-              fornecer orientações rápidas e precisas para minimizar danos e maximizar as chances 
-              de sucesso no tratamento.
-            </p>
-            <p>
-              Este app foi criado com foco na acessibilidade e usabilidade, garantindo que 
-              qualquer pessoa possa utilizá-lo em momentos de necessidade.
-            </p>
+            <p>{t('about.p1')}</p>
+            <p>{t('about.p2')}</p>
           </div>
 
           <div className="about-changelog">
-            <h3>Novidades da versão {appVersion} (13/12/2026)</h3>
-            <ul>
-              <li>Removida a orientação de guardar o dente na boca; a saliva agora deve ser cuspida em um copo, conforme a diretriz IADT 2020.</li>
-            </ul>
-            <h3>Novidades da versão 1.3.0 (27/10/2026)</h3>
-            <ul>
-              <li>Seu progresso fica salvo neste aparelho por até 24 horas: se sair para o mapa ou para o relatório, você continua de onde parou.</li>
-              <li>Nova opção "Não sei" no tempo do acidente, em onde o dente foi guardado e na pergunta sobre dente mole.</li>
-              <li>O resumo mostra o tipo de trauma, com o nome técnico e o nome simples.</li>
-              <li>Textos de emergência mais curtos, com os passos numerados.</li>
-            </ul>
+            {RELEASES.map((release) => (
+              <div key={release.version}>
+                <h3>
+                  {t('about.whatsNew', {
+                    version: release.version,
+                    date: formatDate(release.date, { day: '2-digit', month: '2-digit', year: 'numeric' })
+                  })}
+                </h3>
+                <ul>
+                  {(t(release.notesKey, { returnObjects: true }) as unknown as string[]).map((note, index) => (
+                    <li key={index}>{note}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
 
           <div className="about-footer">
@@ -111,10 +122,10 @@ const AboutModal = ({ isOpen, onClose }: AboutModalProps) => {
               style={{ cursor: 'pointer' }}
             >
               <IconHeart size={16} className="heart-icon" />
-              <span>Desenvolvido com carinho para a comunidade</span>
+              <span>{t('about.footer')}</span>
               {showSecretMessage && (
                 <div className="secret-message">
-                  🎯 Acesso secreto ativado! Redirecionando...
+                  {t('about.secret')}
                 </div>
               )}
             </div>
@@ -123,7 +134,7 @@ const AboutModal = ({ isOpen, onClose }: AboutModalProps) => {
 
         <div className="about-modal-actions">
           <Button variant="primary" size="md" onClick={onClose}>
-            Fechar
+            {t('common.close')}
           </Button>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import { Component, ReactNode } from 'react'
+import i18n from '../i18n'
 
 interface Props {
   children: ReactNode
@@ -37,10 +38,10 @@ export default class ErrorBoundary extends Component<Props, State> {
         }}>
           <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>⚠️</div>
           <h1 style={{ fontSize: '1.5rem', marginBottom: '0.5rem', color: '#333' }}>
-            Algo deu errado
+            {i18n.t('error.title')}
           </h1>
           <p style={{ color: '#666', marginBottom: '1.5rem', maxWidth: '360px' }}>
-            Ocorreu um erro inesperado. Tente voltar para a página inicial.
+            {i18n.t('error.message')}
           </p>
           <button
             onClick={this.handleReload}
@@ -50,7 +51,7 @@ export default class ErrorBoundary extends Component<Props, State> {
               fontSize: '1rem', cursor: 'pointer'
             }}
           >
-            Voltar ao início
+            {i18n.t('error.button')}
           </button>
         </div>
       )

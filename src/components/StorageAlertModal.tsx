@@ -1,4 +1,5 @@
 import { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import { IconX, IconAlertTriangle, IconInfoCircle, IconCheck } from '@tabler/icons-react'
 import Button from './Button'
 import ExpandableModalContent from './ExpandableModalContent'
@@ -12,10 +13,12 @@ interface StorageAlertModalProps {
   alertType?: 'incorrect' | 'correct' // Novo prop para diferenciar o tipo de alerta
 }
 
+type UrgencyKey = 'veryUrgent' | 'urgent' | 'emergency'
+
 interface AlertContent {
   title: string
   instructions: ReactNode[]
-  urgency: string
+  urgency: UrgencyKey
   icon: 'success' | 'warning' | 'error'
 }
 
@@ -27,25 +30,27 @@ const StorageAlertModal = ({
   traumaType,
   alertType = 'incorrect' // Padrão para manter compatibilidade
 }: StorageAlertModalProps) => {
+  const { t } = useTranslation()
+
   if (!isOpen) return null
 
   const isAvulsion = traumaType === 'avulsion'
-  const subject = isAvulsion ? 'dente' : 'fragmento'
+  const subject = t(isAvulsion ? 'storage.subject.tooth' : 'storage.subject.fragment')
 
   const getAlertContent = (): AlertContent | null => {
     // Para armazenamento CORRETO
     if (alertType === 'correct') {
       const dentist = isAvulsion
-        ? <strong>Vá ao dentista agora (máx. 30 min).</strong>
-        : <strong>Procure um dentista com urgência.</strong>
-      const urgency = isAvulsion ? 'MUITO URGENTE' : 'URGENTE'
+        ? <strong>{t('storage.dentistNowAvulsion')}</strong>
+        : <strong>{t('storage.dentistUrgent')}</strong>
+      const urgency: UrgencyKey = isAvulsion ? 'veryUrgent' : 'urgent'
 
       if (storageMethod === 'milk' || storageMethod === 'saline') {
         return {
-          title: '✅ EXCELENTE: Armazenamento Correto!',
+          title: t('storage.excellentTitle'),
           instructions: [
-            <strong>Continue no leite (ou soro).</strong>,
-            'Não troque por água nem papel.',
+            <strong>{t('storage.keepMilk')}</strong>,
+            t('storage.noWaterPaper'),
             dentist
           ],
           urgency,
@@ -55,11 +60,11 @@ const StorageAlertModal = ({
 
       if (storageMethod === 'saliva') {
         return {
-          title: '✅ BOM: Armazenamento Adequado!',
+          title: t('storage.goodTitle'),
           instructions: [
-            <strong>Mantenha o {subject} na saliva, dentro de um copo.</strong>,
-            `Não deixe o ${subject} na boca da criança: ela pode engolir.`,
-            'Não troque por água nem papel.',
+            <strong>{t('storage.salivaKeep', { subject })}</strong>,
+            t('storage.salivaNotInMouth', { subject }),
+            t('storage.noWaterPaper'),
             dentist
           ],
           urgency,
@@ -71,22 +76,19 @@ const StorageAlertModal = ({
     }
 
     // Para armazenamento INCORRETO ou desconhecido
-    const salivaInCup = `Se não tiver leite nem soro, peça para a pessoa cuspir em um copo e coloque o ${subject} na saliva.`
+    const salivaInCup = t('storage.salivaInCup', { subject })
     const dentist = isAvulsion
-      ? <strong>Vá ao dentista em até 30 minutos.</strong>
-      : <strong>Procure um dentista com urgência.</strong>
-    const title = isAvulsion
-      ? '🚨 EMERGÊNCIA: Armazenamento Incorreto!'
-      : '⚠️ ATENÇÃO: Armazenamento Incorreto!'
-    const urgency = isAvulsion ? 'EMERGÊNCIA' : 'MUITO URGENTE'
+      ? <strong>{t('storage.dentistWithin30')}</strong>
+      : <strong>{t('storage.dentistUrgent')}</strong>
+    const title = isAvulsion ? t('storage.titleEmergency') : t('storage.titleWarning')
+    const urgency: UrgencyKey = isAvulsion ? 'emergency' : 'veryUrgent'
     const icon = isAvulsion ? 'error' : 'warning'
 
     if (storageMethod === 'water' || storageMethod === 'paper') {
-      const source = storageMethod === 'water' ? 'a água' : 'o papel/pano'
       return {
         title,
         instructions: [
-          <strong>Troque {source} por leite ou soro agora.</strong>,
+          <strong>{t(storageMethod === 'water' ? 'storage.swapWater' : 'storage.swapPaper')}</strong>,
           salivaInCup,
           dentist
         ],
@@ -97,11 +99,9 @@ const StorageAlertModal = ({
 
     if (storageMethod === 'unknown') {
       return {
-        title: isAvulsion
-          ? '🚨 EMERGÊNCIA: Armazenamento Desconhecido!'
-          : '⚠️ ATENÇÃO: Armazenamento Desconhecido!',
+        title: isAvulsion ? t('storage.unknownEmergency') : t('storage.unknownWarning'),
         instructions: [
-          <strong>Coloque o {subject} agora em leite ou soro.</strong>,
+          <strong>{t('storage.putNow', { subject })}</strong>,
           salivaInCup,
           dentist
         ],
@@ -147,15 +147,15 @@ const StorageAlertModal = ({
             {getIcon()}
           </div>
           <h3 className="storage-alert-modal-title">{content.title}</h3>
-          <div className={`storage-alert-modal-urgency ${content.urgency === 'EMERGÊNCIA' ? 'emergency' : content.urgency === 'MUITO URGENTE' ? 'urgent' : ''}`}>
-            {content.urgency}
+          <div className={`storage-alert-modal-urgency ${content.urgency === 'emergency' ? 'emergency' : content.urgency === 'veryUrgent' ? 'urgent' : ''}`}>
+            {t(`storage.urgency.${content.urgency}`)}
           </div>
         </div>
 
         <div className="storage-alert-modal-body">
           <ExpandableModalContent maxHeight="300px">
             <div className="storage-alert-modal-instructions">
-              <h4>{alertType === 'correct' ? 'Continue fazendo:' : 'O que fazer AGORA:'}</h4>
+              <h4>{alertType === 'correct' ? t('storage.keepDoing') : t('storage.doNow')}</h4>
               <ol>
                 {content.instructions.map((instruction, index) => (
                   <li key={index} className="storage-alert-modal-instruction">
@@ -174,7 +174,7 @@ const StorageAlertModal = ({
             onClick={handleContinue}
             className="storage-alert-modal-continue"
           >
-            Entendi - Continuar
+            {t('storage.understood')}
           </Button>
         </div>
       </div>

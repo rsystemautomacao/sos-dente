@@ -1,5 +1,6 @@
 import { useLocation } from 'react-router-dom'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import DentalIcon from './DentalIcon'
 import HamburgerMenu from './HamburgerMenu'
 
@@ -9,20 +10,21 @@ interface HeaderProps {
 
 const Header = ({ onShowAbout }: HeaderProps) => {
   const location = useLocation()
+  const { t } = useTranslation()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const getPageTitle = () => {
     switch (location.pathname) {
       case '/':
-        return 'SOS Dente'
+        return t('header.home')
       case '/wizard':
-        return 'Avaliação de Trauma'
+        return t('header.wizard')
       case '/faq':
-        return 'Dúvidas Frequentes'
+        return t('header.faq')
       case '/ebook':
-        return 'E-book'
+        return t('header.ebook')
       default:
-        return 'SOS Dente'
+        return t('header.home')
     }
   }
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import Button from '../components/Button'
 import Card from '../components/Card'
 import DentalIcon from '../components/DentalIcon'
@@ -14,6 +15,7 @@ interface HomeProps {
 
 const Home = ({ onShowAbout }: HomeProps) => {
   const navigate = useNavigate()
+  const { t } = useTranslation()
   const reset = useWizardStore((state) => state.reset)
   const inProgress = useWizardStore(hasWizardProgress)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -46,7 +48,7 @@ const Home = ({ onShowAbout }: HomeProps) => {
       <div className="home-header">
         <div className="header-left">
           <DentalIcon size={32} className="header-icon" />
-          <h1 className="header-title">SOS Dente</h1>
+          <h1 className="header-title">{t('header.home')}</h1>
         </div>
         <div className="header-right">
           <HamburgerMenu 
@@ -62,14 +64,14 @@ const Home = ({ onShowAbout }: HomeProps) => {
           <div className="action-content">
             <img 
               src="/novo trauma.png" 
-              alt="Novo Trauma" 
+              alt={t('home.imageAlt')} 
               className="action-image trauma-image"
             />
-            <h2 className="action-title">Houve um Trauma</h2>
+            <h2 className="action-title">{t('home.traumaTitle')}</h2>
             <p className="action-description">
               {inProgress
-                ? 'Você tem uma avaliação em andamento, salva neste aparelho.'
-                : 'Clique aqui para iniciar a avaliação completa do trauma dental e receber orientações específicas'}
+                ? t('home.inProgress')
+                : t('home.startDescription')}
             </p>
             {inProgress ? (
               <>
@@ -79,7 +81,7 @@ const Home = ({ onShowAbout }: HomeProps) => {
                   onClick={handleContinueAssessment}
                   className="action-button"
                 >
-                  Continuar Avaliação
+                  {t('home.continue')}
                 </Button>
                 <Button
                   variant="outline"
@@ -87,7 +89,7 @@ const Home = ({ onShowAbout }: HomeProps) => {
                   onClick={() => setShowRestartConfirm(true)}
                   className="action-button restart-button"
                 >
-                  Recomeçar do zero
+                  {t('home.restart')}
                 </Button>
               </>
             ) : (
@@ -97,7 +99,7 @@ const Home = ({ onShowAbout }: HomeProps) => {
                 onClick={handleStartAssessment}
                 className="action-button"
               >
-                Iniciar Avaliação
+                {t('home.start')}
               </Button>
             )}
           </div>
@@ -106,9 +108,9 @@ const Home = ({ onShowAbout }: HomeProps) => {
 
       <div className="emergency-info">
         <Card className="emergency-card">
-          <h3 className="emergency-title">🚨 EMERGÊNCIA?</h3>
+          <h3 className="emergency-title">{t('home.emergencyTitle')}</h3>
           <p className="emergency-text">
-            Se a situação for grave, clique aqui para classificar o tipo de emergência.
+            {t('home.emergencyText')}
           </p>
           <Button
             variant="error"
@@ -116,7 +118,7 @@ const Home = ({ onShowAbout }: HomeProps) => {
             onClick={() => setIsEmergencyChecklistOpen(true)}
             className="emergency-button"
           >
-            Classificar Emergência
+            {t('home.emergencyButton')}
           </Button>
         </Card>
         
@@ -132,10 +134,10 @@ const Home = ({ onShowAbout }: HomeProps) => {
         isOpen={showRestartConfirm}
         onClose={() => setShowRestartConfirm(false)}
         onConfirm={handleConfirmRestart}
-        title="Recomeçar avaliação"
-        message="Deseja apagar a avaliação em andamento e começar do zero? Essa ação não pode ser desfeita."
-        confirmText="Sim, recomeçar"
-        cancelText="Cancelar"
+        title={t('home.restartTitle')}
+        message={t('home.restartMessage')}
+        confirmText={t('home.restartConfirm')}
+        cancelText={t('common.cancel')}
       />
     </div>
   )

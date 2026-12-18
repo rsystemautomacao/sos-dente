@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { IconMapPin, IconBuildingHospital, IconLoader, IconDownload, IconX, IconHome } from '@tabler/icons-react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import useWizardStore from '../../store/useWizardStore'
 import Card from '../../components/Card'
 import Button from '../../components/Button'
@@ -11,11 +12,14 @@ import { openNearbyDentists, openNearbyUPAs, isIOS } from '../../services/maps'
 import { generateTraumaPDF, TraumaData } from '../../services/pdfGenerator'
 import analytics from '../../services/analytics'
 import { logger } from '../../utils/logger'
-import { TRAUMA_LABELS } from '../../constants/traumaLabels'
+import { getTraumaLabel } from '../../constants/traumaLabels'
 import toast from 'react-hot-toast'
+
+const TIME_RANGES = ['0-15', '15-30', '30-45', '45-60', '60-90', '90-120', '120+', 'unknown']
 
 const MapsStep = () => {
   const navigate = useNavigate()
+  const { t } = useTranslation()
   const { 
     ageGroup, 
     gender, 
@@ -47,13 +51,13 @@ const MapsStep = () => {
   const handleFindDentists = () => {
     openNearbyDentists()
     const mapApp = isIOS() ? 'Apple Maps' : 'Google Maps'
-    toast.success(`Abrindo ${mapApp} para dentistas próximos...`)
+    toast.success(t('maps.openingDentists', { app: mapApp }))
   }
 
   const handleFindUPAs = () => {
     openNearbyUPAs()
     const mapApp = isIOS() ? 'Apple Maps' : 'Google Maps'
-    toast.success(`Abrindo ${mapApp} para UPAs próximas...`)
+    toast.success(t('maps.openingUpas', { app: mapApp }))
   }
 
   const handleCallSAMU = () => {
@@ -82,7 +86,7 @@ const MapsStep = () => {
   const handleDownloadPDF = async () => {
     setIsLoadingPDF(true)
     try {
-      toast.success('Gerando PDF com todos os dados...')
+      toast.success(t('maps.generatingToast'))
       
       // Preparar dados para o PDF
       const pdfData: TraumaData = {
@@ -104,16 +108,16 @@ const MapsStep = () => {
       const url = URL.createObjectURL(pdfBlob)
       const link = document.createElement('a')
       link.href = url
-      link.download = `relatorio-trauma-${new Date().toISOString().split('T')[0]}.pdf`
+      link.download = `${t('maps.pdfFileName')}-${new Date().toISOString().split('T')[0]}.pdf`
       document.body.appendChild(link)
       link.click()
       document.body.removeChild(link)
       URL.revokeObjectURL(url)
       
-      toast.success('PDF gerado e baixado com sucesso!')
+      toast.success(t('maps.pdfOk'))
     } catch (error) {
       logger.error('Erro ao gerar PDF:', error)
-      toast.error('Erro ao gerar PDF. Tente novamente.')
+      toast.error(t('maps.pdfError'))
     } finally {
       setIsLoadingPDF(false)
     }
@@ -130,71 +134,64 @@ const MapsStep = () => {
   return (
     <div className="step-container">
       <div className="step-header">
-        <h2 className="step-title">Encontre Ajuda Próxima</h2>
+        <h2 className="step-title">{t('maps.title')}</h2>
       </div>
 
       <div className="maps-content">
         <Card className="trauma-summary">
-          <h3 className="trauma-summary-title">Resumo do Trauma</h3>
+          <h3 className="trauma-summary-title">{t('maps.summaryTitle')}</h3>
           {traumaType && (
             <div className="trauma-highlight">
-              <span className="trauma-highlight-label">Tipo de trauma identificado</span>
-              <span className="trauma-highlight-term">{TRAUMA_LABELS[traumaType].technical}</span>
-              <span className="trauma-highlight-plain">{TRAUMA_LABELS[traumaType].plain}</span>
+              <span className="trauma-highlight-label">{t('maps.highlightLabel')}</span>
+              <span className="trauma-highlight-term">{getTraumaLabel(traumaType).technical}</span>
+              <span className="trauma-highlight-plain">{getTraumaLabel(traumaType).plain}</span>
             </div>
           )}
           <div className="trauma-summary-list">
             <div className="trauma-summary-row">
-              <span className="trauma-summary-label">Faixa Etária</span>
+              <span className="trauma-summary-label">{t('maps.ageLabel')}</span>
               <span className="trauma-summary-value">
-                {ageGroup === 'baby' ? '0 a 5 anos' :
-                 ageGroup === 'child' ? '6 a 12 anos' :
-                 ageGroup === 'adolescent' ? 'Maior que 12 anos' : 'Não informado'}
+                {ageGroup === 'baby' ? t('labels.age.baby') :
+                 ageGroup === 'child' ? t('labels.age.child') :
+                 ageGroup === 'adolescent' ? t('labels.age.adolescent') : t('labels.age.notInformed')}
               </span>
             </div>
             <div className="trauma-summary-row">
-              <span className="trauma-summary-label">Sexo</span>
+              <span className="trauma-summary-label">{t('maps.sexLabel')}</span>
               <span className="trauma-summary-value">
-                {gender === 'female' ? 'Feminino' : gender === 'male' ? 'Masculino' : 'Prefiro não informar'}
+                {gender === 'female' ? t('labels.gender.female') : gender === 'male' ? t('labels.gender.male') : t('labels.gender.preferNot')}
               </span>
             </div>
             {toothType && (
               <div className="trauma-summary-row">
-                <span className="trauma-summary-label">Tipo de Dente</span>
+                <span className="trauma-summary-label">{t('maps.toothLabel')}</span>
                 <span className="trauma-summary-value">
-                  {toothType === 'baby' ? 'Dente de Leite' : toothType === 'permanent' ? 'Dente Permanente' : 'Não Identificado'}
+                  {toothType === 'baby' ? t('labels.tooth.baby') : toothType === 'permanent' ? t('labels.tooth.permanent') : t('labels.tooth.unidentified')}
                 </span>
               </div>
             )}
             {accidentTimeRange && (
               <div className="trauma-summary-row">
-                <span className="trauma-summary-label">Tempo do Acidente</span>
+                <span className="trauma-summary-label">{t('maps.timeLabel')}</span>
                 <span className="trauma-summary-value">
-                  {accidentTimeRange === '0-15' ? '00 à 15 min' :
-                   accidentTimeRange === '15-30' ? '15 à 30 min' :
-                   accidentTimeRange === '30-45' ? '30 à 45 min' :
-                   accidentTimeRange === '45-60' ? '45 à 60 min' :
-                   accidentTimeRange === '60-90' ? '01:00 à 01:30 hrs' :
-                   accidentTimeRange === '90-120' ? '01:30 à 02:00 hrs' :
-                   accidentTimeRange === '120+' ? 'Mais de 2 horas' :
-                   accidentTimeRange === 'unknown' ? 'Não sei informar' : accidentTimeRange}
+                  {TIME_RANGES.includes(accidentTimeRange) ? t(`labels.time.${accidentTimeRange}`) : accidentTimeRange}
                 </span>
               </div>
             )}
             {accidentTimeRange === 'unknown' && (
               <p className="trauma-summary-note">
-                Como não se sabe há quanto tempo foi o acidente, procure o dentista agora.
+                {t('maps.unknownTimeNote')}
               </p>
             )}
             {accidentLocation && (
               <div className="trauma-summary-row">
-                <span className="trauma-summary-label">Local</span>
+                <span className="trauma-summary-label">{t('maps.placeLabel')}</span>
                 <span className="trauma-summary-value">{accidentLocation}</span>
               </div>
             )}
             {observations && (
               <div className="trauma-summary-row trauma-summary-row--wrap">
-                <span className="trauma-summary-label">Observações</span>
+                <span className="trauma-summary-label">{t('maps.notesLabel')}</span>
                 <span className="trauma-summary-value">{observations}</span>
               </div>
             )}
@@ -202,7 +199,7 @@ const MapsStep = () => {
 
           {photos.length > 0 && (
             <div className="photos-section">
-              <h4 className="photos-title">Fotos do Trauma ({photos.length})</h4>
+              <h4 className="photos-title">{t('maps.photosTitle', { n: photos.length })}</h4>
               <div className="photos-grid">
                 {photoUrls.map((url, index) => (
                   <div
@@ -212,7 +209,7 @@ const MapsStep = () => {
                   >
                     <img
                       src={url}
-                      alt={`Foto ${index + 1}`}
+                      alt={t('data.photoAlt', { n: index + 1 })}
                       className="photo-thumbnail"
                     />
                   </div>
@@ -229,9 +226,9 @@ const MapsStep = () => {
                 <IconDownload size={22} />
               </div>
               <div className="wizard-action-text">
-                <h3 className="wizard-action-title">Baixar Relatório</h3>
+                <h3 className="wizard-action-title">{t('maps.reportTitle')}</h3>
                 <p className="wizard-action-description">
-                  PDF com todos os dados para enviar ao dentista
+                  {t('maps.reportDesc')}
                 </p>
               </div>
             </div>
@@ -245,12 +242,12 @@ const MapsStep = () => {
               {isLoadingPDF ? (
                 <>
                   <IconLoader size={20} className="loading-icon" />
-                  Gerando PDF...
+                  {t('maps.generating')}
                 </>
               ) : (
                 <>
                   <IconDownload size={20} />
-                  Baixar PDF
+                  {t('maps.downloadPdf')}
                 </>
               )}
             </Button>
@@ -262,9 +259,9 @@ const MapsStep = () => {
                 <CustomImage type="emergency" size={26} alt="" />
               </div>
               <div className="wizard-action-text">
-                <h3 className="wizard-action-title">Dentistas Próximos</h3>
+                <h3 className="wizard-action-title">{t('maps.dentistsTitle')}</h3>
                 <p className="wizard-action-description">
-                  Encontre dentistas e clínicas próximas
+                  {t('maps.dentistsDesc')}
                 </p>
               </div>
             </div>
@@ -274,7 +271,7 @@ const MapsStep = () => {
               onClick={handleFindDentists}
               className="wizard-action-button"
             >
-              Buscar Dentistas
+              {t('maps.dentistsBtn')}
             </Button>
           </Card>
 
@@ -284,9 +281,9 @@ const MapsStep = () => {
                 <IconBuildingHospital size={22} />
               </div>
               <div className="wizard-action-text">
-                <h3 className="wizard-action-title">UPAs e Hospitais</h3>
+                <h3 className="wizard-action-title">{t('maps.upaTitle')}</h3>
                 <p className="wizard-action-description">
-                  Encontre unidades de emergência próximas
+                  {t('maps.upaDesc')}
                 </p>
               </div>
             </div>
@@ -296,7 +293,7 @@ const MapsStep = () => {
               onClick={handleFindUPAs}
               className="wizard-action-button"
             >
-              Buscar UPAs
+              {t('maps.upaBtn')}
             </Button>
           </Card>
 
@@ -306,9 +303,9 @@ const MapsStep = () => {
                 <IconMapPin size={22} />
               </div>
               <div className="wizard-action-text">
-                <h3 className="wizard-action-title">Ligar SAMU</h3>
+                <h3 className="wizard-action-title">{t('maps.samuTitle')}</h3>
                 <p className="wizard-action-description">
-                  Em caso de emergência
+                  {t('maps.samuDesc')}
                 </p>
               </div>
             </div>
@@ -317,7 +314,7 @@ const MapsStep = () => {
               size="lg"
               className="wizard-action-button"
             >
-              Ligar 192
+              {t('maps.samuBtn')}
             </Button>
           </Card>
         </div>
@@ -329,7 +326,7 @@ const MapsStep = () => {
             onClick={handleFinish}
             className="finish-button"
           >
-            Finalizar
+            {t('maps.finish')}
           </Button>
         </div>
       </div>
@@ -341,7 +338,7 @@ const MapsStep = () => {
              <button className="photo-modal-close" onClick={closePhotoModal}>
                <IconX size={24} />
              </button>
-             <img src={photoUrls[selectedPhotoIndex]} alt="Foto ampliada" className="photo-modal-image" />
+             <img src={photoUrls[selectedPhotoIndex]} alt={t('maps.enlargedAlt')} className="photo-modal-image" />
            </div>
          </div>
        )}
@@ -351,10 +348,10 @@ const MapsStep = () => {
          isOpen={showConfirmModal}
          onClose={() => setShowConfirmModal(false)}
          onConfirm={handleConfirmFinish}
-         title="Finalizar Avaliação"
-         message="Tem certeza que deseja finalizar a avaliação? Você será redirecionado para a página inicial."
-         confirmText="Sim, Finalizar"
-         cancelText="Cancelar"
+         title={t('maps.finishTitle')}
+         message={t('maps.finishMessage')}
+         confirmText={t('maps.finishConfirm')}
+         cancelText={t('common.cancel')}
          icon={<IconHome size={48} />}
        />
        

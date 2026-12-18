@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useTranslation, Trans } from 'react-i18next'
 import { IconDownload, IconX, IconShare, IconPlus } from '@tabler/icons-react'
 import Button from './Button'
 
@@ -12,6 +13,7 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 const InstallPWA = () => {
+  const { t } = useTranslation()
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null)
   const [showInstallPrompt, setShowInstallPrompt] = useState(false)
   const [showIOSModal, setShowIOSModal] = useState(false)
@@ -103,11 +105,11 @@ const InstallPWA = () => {
               <IconDownload size={24} />
             </div>
             <div className="install-text">
-              <h3 className="install-title">Instalar SOS Dente</h3>
+              <h3 className="install-title">{t('install.title')}</h3>
               <p className="install-description">
                 {isIOS 
-                  ? 'Toque em "Como Instalar" para ver as instruções'
-                  : 'Instale o app para acesso rápido e offline'
+                  ? t('install.descriptionIos')
+                  : t('install.description')
                 }
               </p>
             </div>
@@ -119,7 +121,7 @@ const InstallPWA = () => {
                   onClick={handleIOSInstall}
                   className="install-button"
                 >
-                  Como Instalar
+                  {t('install.howTo')}
                 </Button>
               ) : (
                 <Button
@@ -128,13 +130,13 @@ const InstallPWA = () => {
                   onClick={handleInstallClick}
                   className="install-button"
                 >
-                  Instalar
+                  {t('install.install')}
                 </Button>
               )}
               <button
                 onClick={handleDismiss}
                 className="dismiss-button"
-                aria-label="Fechar"
+                aria-label={t('install.dismiss')}
               >
                 <IconX size={20} />
               </button>
@@ -148,7 +150,7 @@ const InstallPWA = () => {
         <div className="ios-install-modal-overlay" onClick={handleIOSModalClose}>
           <div className="ios-install-modal" onClick={(e) => e.stopPropagation()}>
             <div className="ios-install-modal-header">
-              <h3>Como Instalar no iPhone/iPad</h3>
+              <h3>{t('install.iosTitle')}</h3>
               <button onClick={handleIOSModalClose} className="ios-modal-close">
                 <IconX size={24} />
               </button>
@@ -160,8 +162,8 @@ const InstallPWA = () => {
                   <IconShare size={24} />
                 </div>
                 <div className="ios-step-content">
-                  <h4>1. Toque no botão Compartilhar</h4>
-                  <p>Localize o botão de compartilhar na barra de navegação do Safari</p>
+                  <h4>{t('install.ios1Title')}</h4>
+                  <p>{t('install.ios1Text')}</p>
                 </div>
               </div>
               
@@ -170,8 +172,8 @@ const InstallPWA = () => {
                   <IconPlus size={24} />
                 </div>
                 <div className="ios-step-content">
-                  <h4>2. Toque em "Adicionar à Tela Inicial"</h4>
-                  <p>Role para baixo e selecione esta opção na lista</p>
+                  <h4>{t('install.ios2Title')}</h4>
+                  <p>{t('install.ios2Text')}</p>
                 </div>
               </div>
               
@@ -180,16 +182,15 @@ const InstallPWA = () => {
                   <IconDownload size={24} />
                 </div>
                 <div className="ios-step-content">
-                  <h4>3. Confirme a instalação</h4>
-                  <p>Toque em "Adicionar" para finalizar</p>
+                  <h4>{t('install.ios3Title')}</h4>
+                  <p>{t('install.ios3Text')}</p>
                 </div>
               </div>
             </div>
             
             <div className="ios-install-note">
               <p>
-                <strong>Dica:</strong> Após a instalação, o app aparecerá na sua tela inicial 
-                como um ícone normal e funcionará offline.
+                <Trans i18nKey="install.iosNote" components={{ b: <strong /> }} />
               </p>
             </div>
             
@@ -200,7 +201,7 @@ const InstallPWA = () => {
                 onClick={handleIOSModalClose}
                 className="ios-install-close-btn"
               >
-                Entendi
+                {t('install.understood')}
               </Button>
             </div>
           </div>

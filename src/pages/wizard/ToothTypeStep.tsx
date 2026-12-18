@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useEffect, useState } from 'react'
 import useWizardStore, { ToothType } from '../../store/useWizardStore'
 import Card from '../../components/Card'
@@ -7,6 +8,7 @@ import BabyToothModal from '../../components/BabyToothModal'
 import UnknownToothModal from '../../components/UnknownToothModal'
 
 const ToothTypeStep = () => {
+  const { t } = useTranslation()
   const { toothType, setToothType, setCurrentStep } = useWizardStore()
   const [showBabyToothModal, setShowBabyToothModal] = useState(false)
   const [showUnknownToothModal, setShowUnknownToothModal] = useState(false)
@@ -44,9 +46,9 @@ const ToothTypeStep = () => {
   return (
     <div className="step-container">
       <div className="step-header">
-        <h2 className="step-title">Que tipo de dente foi afetado?</h2>
+        <h2 className="step-title">{t('tooth.title')}</h2>
         <p className="step-subtitle">
-          Para crianças de 6 a 12 anos, é importante identificar se é dente de leite ou permanente
+          {t('tooth.subtitle')}
         </p>
       </div>
 
@@ -57,11 +59,11 @@ const ToothTypeStep = () => {
         >
           <div className="card-content-horizontal">
             <div className="icon-wrapper">
-              <CustomImage type="baby" size={64} className="selection-card-image" alt="Dente de Leite" />
+              <CustomImage type="baby" size={64} className="selection-card-image" alt={t('labels.tooth.baby')} />
             </div>
             <div className="card-text-content">
-              <h3 className="selection-card-title">Dente de Leite</h3>
-              <p className="selection-card-description">Dente temporário que ainda não caiu</p>
+              <h3 className="selection-card-title">{t('labels.tooth.baby')}</h3>
+              <p className="selection-card-description">{t('tooth.babyDesc')}</p>
             </div>
           </div>
         </Card>
@@ -72,11 +74,11 @@ const ToothTypeStep = () => {
         >
           <div className="card-content-horizontal">
             <div className="icon-wrapper">
-              <CustomImage type="adolescent" size={64} className="selection-card-image" alt="Dente Permanente" />
+              <CustomImage type="adolescent" size={64} className="selection-card-image" alt={t('labels.tooth.permanent')} />
             </div>
             <div className="card-text-content">
-              <h3 className="selection-card-title">Dente Permanente</h3>
-              <p className="selection-card-description">Dente definitivo que já nasceu</p>
+              <h3 className="selection-card-title">{t('labels.tooth.permanent')}</h3>
+              <p className="selection-card-description">{t('tooth.permanentDesc')}</p>
             </div>
           </div>
         </Card>
@@ -87,11 +89,11 @@ const ToothTypeStep = () => {
         >
           <div className="card-content-horizontal">
             <div className="icon-wrapper">
-              <CustomImage type="neutral" size={64} className="selection-card-image" alt="Não Sei" />
+              <CustomImage type="neutral" size={64} className="selection-card-image" alt={t('tooth.unknown')} />
             </div>
             <div className="card-text-content">
-              <h3 className="selection-card-title">Não Sei</h3>
-              <p className="selection-card-description">Não tenho certeza do tipo de dente</p>
+              <h3 className="selection-card-title">{t('tooth.unknown')}</h3>
+              <p className="selection-card-description">{t('tooth.unknownDesc')}</p>
             </div>
           </div>
         </Card>

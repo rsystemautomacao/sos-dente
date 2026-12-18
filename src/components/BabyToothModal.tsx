@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { IconX, IconHeart, IconAlertTriangle } from '@tabler/icons-react'
 import Button from './Button'
 import ExpandableModalContent from './ExpandableModalContent'
@@ -9,6 +10,8 @@ interface BabyToothModalProps {
 }
 
 const BabyToothModal = ({ isOpen, onClose, onContinue }: BabyToothModalProps) => {
+  const { t } = useTranslation()
+
   if (!isOpen) return null
 
   return (
@@ -22,27 +25,27 @@ const BabyToothModal = ({ isOpen, onClose, onContinue }: BabyToothModalProps) =>
           <div className="baby-tooth-modal-icon">
             <IconHeart size={32} />
           </div>
-          <h2 className="baby-tooth-modal-title">Dente de Leite</h2>
+          <h2 className="baby-tooth-modal-title">{t('babyModal.title')}</h2>
         </div>
 
         <div className="baby-tooth-modal-body">
           <ExpandableModalContent maxHeight="360px">
             <div className="baby-tooth-alert">
               <IconAlertTriangle size={24} className="alert-icon" />
-              <h3>Dente de leite: não recoloque na boca.</h3>
+              <h3>{t('babyModal.alert')}</h3>
             </div>
 
             <div className="baby-tooth-info">
               <div className="baby-tooth-actions">
-                <h4>O que fazer:</h4>
+                <h4>{t('babyModal.whatToDo')}</h4>
                 <ol>
-                  <li>Limpe a região com água.</li>
-                  <li>Procure um dentista logo.</li>
+                  <li>{t('babyModal.step1')}</li>
+                  <li>{t('babyModal.step2')}</li>
                 </ol>
               </div>
 
               <p className="baby-tooth-reason">
-                Motivo: recolocar pode machucar o dente permanente que está nascendo.
+                {t('babyModal.reason')}
               </p>
             </div>
           </ExpandableModalContent>
@@ -50,7 +53,7 @@ const BabyToothModal = ({ isOpen, onClose, onContinue }: BabyToothModalProps) =>
 
         <div className="baby-tooth-modal-actions">
           <Button variant="primary" size="md" onClick={onContinue}>
-            Continuar Avaliação
+            {t('modal.continueAssessment')}
           </Button>
         </div>
       </div>

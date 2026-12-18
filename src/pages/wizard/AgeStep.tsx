@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useEffect } from 'react'
 import useWizardStore, { AgeGroup } from '../../store/useWizardStore'
 import Card from '../../components/Card'
@@ -5,6 +6,7 @@ import CustomImage from '../../components/CustomImage'
 import FixedBottomButtons from '../../components/FixedBottomButtons'
 
 const AgeStep = () => {
+  const { t } = useTranslation()
   const { ageGroup, setAgeGroup } = useWizardStore()
 
   useEffect(() => {
@@ -19,7 +21,7 @@ const AgeStep = () => {
   return (
     <div className="step-container">
       <div className="step-header">
-        <h2 className="step-title">Qual a faixa etária da pessoa?</h2>
+        <h2 className="step-title">{t('age.title')}</h2>
       </div>
 
       <div className="selection-grid">
@@ -29,11 +31,11 @@ const AgeStep = () => {
         >
           <div className="card-content-horizontal">
             <div className="icon-wrapper">
-              <CustomImage type="baby" size={64} className="selection-card-image" alt="0 a 5 anos" />
+              <CustomImage type="baby" size={64} className="selection-card-image" alt={t('labels.age.baby')} />
             </div>
             <div className="card-text-content">
-              <h3 className="selection-card-title">0 a 5 anos</h3>
-              <p className="selection-card-description">Dentes de leite</p>
+              <h3 className="selection-card-title">{t('labels.age.baby')}</h3>
+              <p className="selection-card-description">{t('age.babyDesc')}</p>
             </div>
           </div>
         </Card>
@@ -44,11 +46,11 @@ const AgeStep = () => {
         >
           <div className="card-content-horizontal">
             <div className="icon-wrapper">
-              <CustomImage type="child" size={64} className="selection-card-image" alt="6 a 12 anos" />
+              <CustomImage type="child" size={64} className="selection-card-image" alt={t('labels.age.child')} />
             </div>
             <div className="card-text-content">
-              <h3 className="selection-card-title">6 a 12 anos</h3>
-              <p className="selection-card-description">Troca dentária</p>
+              <h3 className="selection-card-title">{t('labels.age.child')}</h3>
+              <p className="selection-card-description">{t('age.childDesc')}</p>
             </div>
           </div>
         </Card>
@@ -59,11 +61,11 @@ const AgeStep = () => {
         >
           <div className="card-content-horizontal">
             <div className="icon-wrapper">
-              <CustomImage type="adolescent" size={64} className="selection-card-image" alt="Maior que 12 anos" />
+              <CustomImage type="adolescent" size={64} className="selection-card-image" alt={t('labels.age.adolescent')} />
             </div>
             <div className="card-text-content">
-              <h3 className="selection-card-title">Maior que 12 anos</h3>
-              <p className="selection-card-description">Dentes permanentes</p>
+              <h3 className="selection-card-title">{t('labels.age.adolescent')}</h3>
+              <p className="selection-card-description">{t('age.adolescentDesc')}</p>
             </div>
           </div>
         </Card>

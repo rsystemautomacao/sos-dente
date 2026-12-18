@@ -1,6 +1,8 @@
 import { useState } from 'react'
+import { useTranslation, Trans } from 'react-i18next'
 import { IconShield, IconCheck, IconX, IconInfoCircle } from '@tabler/icons-react'
 import Button from './Button'
+import LanguageSwitcher from './LanguageSwitcher'
 
 interface PrivacyConsentModalProps {
   isOpen: boolean
@@ -9,17 +11,25 @@ interface PrivacyConsentModalProps {
 }
 
 const PrivacyConsentModal = ({ isOpen, onAccept, onDecline }: PrivacyConsentModalProps) => {
+  const { t } = useTranslation()
   const [hasRead, setHasRead] = useState(false)
   const [showFullContent, setShowFullContent] = useState(false)
 
   if (!isOpen) return null
 
+  const list = (key: string) => t(key, { returnObjects: true }) as unknown as string[]
+  const bold = { b: <strong /> }
+
   return (
     <div className="privacy-consent-overlay">
       <div className="privacy-consent-modal">
         <div className="privacy-consent-header">
+          {/* Quem abre o app pela primeira vez precisa poder trocar o idioma já aqui */}
+          <div className="privacy-consent-lang">
+            <LanguageSwitcher />
+          </div>
           <IconShield size={32} className="privacy-icon" />
-          <h2>Política de Privacidade</h2>
+          <h2>{t('privacy.title')}</h2>
         </div>
 
         <div className="privacy-consent-content">
@@ -27,37 +37,30 @@ const PrivacyConsentModal = ({ isOpen, onAccept, onDecline }: PrivacyConsentModa
           {!showFullContent && (
             <div className="privacy-compact">
               <div className="privacy-section">
-                <h3>📊 Coleta de Dados Anônimos</h3>
+                <h3>{t('privacy.c.s1Title')}</h3>
                 <p>
-                  Para melhorar a qualidade do nosso serviço, coletamos dados anônimos que 
-                  <strong> NÃO identificam você pessoalmente</strong>.
+                  <Trans i18nKey="privacy.c.s1Text" components={bold} />
                 </p>
               </div>
 
               <div className="privacy-section">
-                <h3>🔍 O que coletamos:</h3>
+                <h3>{t('privacy.c.s2Title')}</h3>
                 <ul>
-                  <li>Como você usa o aplicativo</li>
-                  <li>Tipo de trauma e faixa etária (sem identificação pessoal)</li>
-                  <li>Tipo de dispositivo (para compatibilidade)</li>
+                  {list('privacy.c.s2Items').map((item) => <li key={item}>{item}</li>)}
                 </ul>
               </div>
 
               <div className="privacy-section">
-                <h3>🚫 O que NÃO coletamos:</h3>
+                <h3>{t('privacy.c.s3Title')}</h3>
                 <ul>
-                  <li>Nome, CPF, telefone ou qualquer identificação pessoal</li>
-                  <li>Localização precisa ou endereço IP</li>
-                  <li>Local do acidente e observações que você digitar (ficam só no seu aparelho)</li>
-                  <li>Fotos ou informações médicas específicas</li>
+                  {list('privacy.c.s3Items').map((item) => <li key={item}>{item}</li>)}
                 </ul>
               </div>
 
               <div className="privacy-notice">
                 <IconInfoCircle size={20} />
                 <p>
-                  <strong>Importante:</strong> Este consentimento é necessário para o funcionamento 
-                  completo do aplicativo. Você pode continuar usando o app mesmo sem aceitar.
+                  <Trans i18nKey="privacy.c.notice" components={bold} />
                 </p>
               </div>
 
@@ -67,7 +70,7 @@ const PrivacyConsentModal = ({ isOpen, onAccept, onDecline }: PrivacyConsentModa
                 onClick={() => setShowFullContent(true)}
                 className="ver-mais-button"
               >
-                📋 VER MAIS DETALHES
+                {t('privacy.c.more')}
               </Button>
             </div>
           )}
@@ -76,57 +79,46 @@ const PrivacyConsentModal = ({ isOpen, onAccept, onDecline }: PrivacyConsentModa
           {showFullContent && (
             <div className="privacy-full">
               <div className="privacy-section">
-                <h3>📊 Coleta de Dados Anônimos</h3>
+                <h3>{t('privacy.c.s1Title')}</h3>
                 <p>
-                  Para melhorar a qualidade do nosso serviço e monitorar o uso do aplicativo, 
-                  coletamos dados anônimos que <strong>NÃO identificam você pessoalmente</strong>.
+                  <Trans i18nKey="privacy.f.s1Text" components={bold} />
                 </p>
               </div>
 
               <div className="privacy-section">
-                <h3>🔍 Dados Coletados</h3>
+                <h3>{t('privacy.f.s2Title')}</h3>
                 <ul>
-                  <li><strong>Dados de uso:</strong> Como você navega pelo aplicativo</li>
-                  <li><strong>Informações do trauma:</strong> Tipo de trauma, faixa etária (sem identificação pessoal)</li>
-                  <li><strong>Dados técnicos:</strong> Tipo de dispositivo, navegador (para compatibilidade)</li>
+                  {list('privacy.f.s2Items').map((item) => (
+                    <li key={item}>
+                      <Trans defaults={item} components={bold} />
+                    </li>
+                  ))}
                 </ul>
               </div>
 
               <div className="privacy-section">
-                <h3>🚫 Dados NÃO Coletados</h3>
+                <h3>{t('privacy.f.s3Title')}</h3>
                 <ul>
-                  <li>Nome, CPF, telefone ou qualquer identificação pessoal</li>
-                  <li>Endereço IP ou localização precisa</li>
-                  <li>Local do acidente e observações digitadas (ficam só no seu aparelho)</li>
-                  <li>Fotos ou imagens pessoais</li>
-                  <li>Histórico médico ou informações de saúde específicas</li>
+                  {list('privacy.f.s3Items').map((item) => <li key={item}>{item}</li>)}
                 </ul>
               </div>
 
               <div className="privacy-section">
-                <h3>🎯 Finalidade</h3>
+                <h3>{t('privacy.f.s4Title')}</h3>
                 <ul>
-                  <li>Melhorar a qualidade do atendimento</li>
-                  <li>Identificar padrões de trauma dental</li>
-                  <li>Otimizar o aplicativo para diferentes dispositivos</li>
-                  <li>Gerar estatísticas para pesquisa médica</li>
+                  {list('privacy.f.s4Items').map((item) => <li key={item}>{item}</li>)}
                 </ul>
               </div>
 
               <div className="privacy-section">
-                <h3>🛡️ Segurança</h3>
-                <p>
-                  Todos os dados são armazenados de forma segura e criptografada. 
-                  Você pode solicitar a exclusão dos seus dados a qualquer momento.
-                </p>
+                <h3>{t('privacy.f.s5Title')}</h3>
+                <p>{t('privacy.f.s5Text')}</p>
               </div>
 
               <div className="privacy-notice">
                 <IconInfoCircle size={20} />
                 <p>
-                  <strong>Importante:</strong> Este consentimento é necessário para o funcionamento 
-                  completo do aplicativo. Você pode continuar usando o app mesmo sem aceitar, 
-                  mas algumas funcionalidades podem ser limitadas.
+                  <Trans i18nKey="privacy.f.notice" components={bold} />
                 </p>
               </div>
 
@@ -136,7 +128,7 @@ const PrivacyConsentModal = ({ isOpen, onAccept, onDecline }: PrivacyConsentModa
                 onClick={() => setShowFullContent(false)}
                 className="ver-menos-button"
               >
-                📋 VER MENOS
+                {t('privacy.f.less')}
               </Button>
             </div>
           )}
@@ -149,7 +141,7 @@ const PrivacyConsentModal = ({ isOpen, onAccept, onDecline }: PrivacyConsentModa
               checked={hasRead}
               onChange={(e) => setHasRead(e.target.checked)}
             />
-            <span>Li e compreendi a política de privacidade</span>
+            <span>{t('privacy.read')}</span>
           </label>
 
           <div className="privacy-buttons">
@@ -160,7 +152,7 @@ const PrivacyConsentModal = ({ isOpen, onAccept, onDecline }: PrivacyConsentModa
               className="decline-button"
             >
               <IconX size={20} />
-              Recusar
+              {t('privacy.decline')}
             </Button>
             <Button
               variant="primary"
@@ -170,7 +162,7 @@ const PrivacyConsentModal = ({ isOpen, onAccept, onDecline }: PrivacyConsentModa
               className="accept-button"
             >
               <IconCheck size={20} />
-              Aceitar e Continuar
+              {t('privacy.accept')}
             </Button>
           </div>
         </div>

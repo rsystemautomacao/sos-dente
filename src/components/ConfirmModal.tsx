@@ -1,5 +1,6 @@
 import { ReactNode } from 'react'
 import { IconX } from '@tabler/icons-react'
+import { useTranslation } from 'react-i18next'
 import Button from './Button'
 
 interface ConfirmModalProps {
@@ -19,10 +20,12 @@ const ConfirmModal = ({
   onConfirm,
   title,
   message,
-  confirmText = 'Confirmar',
-  cancelText = 'Cancelar',
+  confirmText,
+  cancelText,
   icon
 }: ConfirmModalProps) => {
+  const { t } = useTranslation()
+
   if (!isOpen) return null
 
   const handleConfirm = () => {
@@ -53,7 +56,7 @@ const ConfirmModal = ({
             onClick={onClose}
             className="confirm-modal-cancel"
           >
-            {cancelText}
+            {cancelText ?? t('common.cancel')}
           </Button>
           <Button
             variant="primary"
@@ -61,7 +64,7 @@ const ConfirmModal = ({
             onClick={handleConfirm}
             className="confirm-modal-confirm"
           >
-            {confirmText}
+            {confirmText ?? t('common.confirm')}
           </Button>
         </div>
       </div>

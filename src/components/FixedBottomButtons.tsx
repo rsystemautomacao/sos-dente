@@ -1,5 +1,6 @@
 import { IconPhone, IconHome, IconArrowLeft } from '@tabler/icons-react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import useWizardStore from '../store/useWizardStore'
 import ConfirmModal from './ConfirmModal'
 import { useState } from 'react'
@@ -10,6 +11,7 @@ interface FixedBottomButtonsProps {
 
 const FixedBottomButtons = ({ showBackButton = true }: FixedBottomButtonsProps) => {
   const navigate = useNavigate()
+  const { t } = useTranslation()
   const { currentStep, prevStep } = useWizardStore()
   const [showConfirmModal, setShowConfirmModal] = useState(false)
 
@@ -37,8 +39,8 @@ const FixedBottomButtons = ({ showBackButton = true }: FixedBottomButtonsProps) 
           <button
             className="btn-fixed btn-back"
             onClick={handleBackClick}
-            aria-label="Voltar para página anterior"
-            title="Voltar"
+            aria-label={t('fixed.backAria')}
+            title={t('fixed.backTitle')}
           >
             <IconArrowLeft size={20} />
           </button>
@@ -47,8 +49,8 @@ const FixedBottomButtons = ({ showBackButton = true }: FixedBottomButtonsProps) 
         <button
           className="btn-fixed btn-home"
           onClick={handleHomeClick}
-          aria-label="Voltar ao início"
-          title="Início"
+          aria-label={t('fixed.homeAria')}
+          title={t('fixed.homeTitle')}
         >
           <IconHome size={20} />
         </button>
@@ -56,8 +58,8 @@ const FixedBottomButtons = ({ showBackButton = true }: FixedBottomButtonsProps) 
         <button
           className="btn-fixed btn-sos-fixed"
           onClick={handleSOSClick}
-          aria-label="Ligar para o SAMU (192)"
-          title="SOS 192 - SAMU"
+          aria-label={t('fixed.sosAria')}
+          title={t('fixed.sosTitle')}
         >
           <IconPhone size={20} />
         </button>
@@ -67,10 +69,10 @@ const FixedBottomButtons = ({ showBackButton = true }: FixedBottomButtonsProps) 
         isOpen={showConfirmModal}
         onClose={() => setShowConfirmModal(false)}
         onConfirm={handleConfirmHome}
-        title="Voltar ao Início"
-        message="Deseja voltar ao início? Seu progresso fica salvo neste aparelho e você poderá continuar depois."
-        confirmText="Sim, voltar"
-        cancelText="Cancelar"
+        title={t('fixed.confirmTitle')}
+        message={t('fixed.confirmMessage')}
+        confirmText={t('fixed.confirmYes')}
+        cancelText={t('common.cancel')}
       />
     </>
   )

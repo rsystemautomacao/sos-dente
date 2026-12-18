@@ -1,3 +1,5 @@
+import i18n from '../i18n'
+
 export function isIOS(): boolean {
   return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
@@ -38,9 +40,9 @@ function openNearbyPlaces(query: string): void {
 }
 
 export function openNearbyDentists(): void {
-  openNearbyPlaces('dentist')
+  openNearbyPlaces(i18n.t('maps.queryDentist'))
 }
 
 export function openNearbyUPAs(): void {
-  openNearbyPlaces('UPA hospital emergency')
+  openNearbyPlaces(i18n.t('maps.queryEmergency'))
 }

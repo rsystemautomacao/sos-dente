@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation, Trans } from 'react-i18next'
 import { IconTool, IconBuildingHospital, IconX, IconCheck, IconAlertTriangle, IconBrain, IconHeart, IconEye, IconArrowLeft } from '@tabler/icons-react'
 import ConfirmModal from './ConfirmModal'
 import useWizardStore, { hasWizardProgress } from '../store/useWizardStore'
@@ -21,6 +22,7 @@ type EmergencyQuestion = {
 
 const EmergencyChecklist = ({ isOpen, onClose }: EmergencyChecklistProps) => {
   const navigate = useNavigate()
+  const { t } = useTranslation()
   const resetWizard = useWizardStore((state) => state.reset)
   const [currentQuestion, setCurrentQuestion] = useState(0)
   const [answers, setAnswers] = useState<Record<string, 'dental' | 'hospital' | 'neutral'>>({})
@@ -37,45 +39,45 @@ const EmergencyChecklist = ({ isOpen, onClose }: EmergencyChecklistProps) => {
   const questions: EmergencyQuestion[] = [
     {
       id: 'consciousness',
-      question: 'A criança está consciente e respondendo normalmente?',
+      question: t('emergency.q.consciousness'),
       options: [
-        { text: 'Sim, está consciente', value: 'neutral', icon: <IconCheck size={20} /> },
-        { text: 'Não, está desacordada ou confusa', value: 'hospital', icon: <IconBrain size={20} /> }
+        { text: t('emergency.q.consciousness_yes'), value: 'neutral', icon: <IconCheck size={20} /> },
+        { text: t('emergency.q.consciousness_no'), value: 'hospital', icon: <IconBrain size={20} /> }
       ]
     },
     {
       id: 'breathing',
-      question: 'A criança está respirando normalmente?',
+      question: t('emergency.q.breathing'),
       options: [
-        { text: 'Sim, respiração normal', value: 'neutral', icon: <IconHeart size={20} /> },
-        { text: 'Não, dificuldade para respirar', value: 'hospital', icon: <IconAlertTriangle size={20} /> }
+        { text: t('emergency.q.breathing_yes'), value: 'neutral', icon: <IconHeart size={20} /> },
+        { text: t('emergency.q.breathing_no'), value: 'hospital', icon: <IconAlertTriangle size={20} /> }
       ]
     },
     {
       id: 'bleeding',
-      question: 'Há sangramento intenso na boca ou rosto?',
+      question: t('emergency.q.bleeding'),
       options: [
-        { text: 'Sim, sangramento intenso', value: 'hospital', icon: <IconAlertTriangle size={20} /> },
-        { text: 'Não, apenas pequeno sangramento', value: 'dental', icon: <IconTool size={20} /> },
-        { text: 'Não há sangramento', value: 'dental', icon: <IconTool size={20} /> }
+        { text: t('emergency.q.bleeding_heavy'), value: 'hospital', icon: <IconAlertTriangle size={20} /> },
+        { text: t('emergency.q.bleeding_minor'), value: 'dental', icon: <IconTool size={20} /> },
+        { text: t('emergency.q.bleeding_none'), value: 'dental', icon: <IconTool size={20} /> }
       ]
     },
     {
       id: 'vision',
-      question: 'A criança consegue enxergar normalmente?',
+      question: t('emergency.q.vision'),
       options: [
-        { text: 'Sim, visão normal', value: 'neutral', icon: <IconEye size={20} /> },
-        { text: 'Não, visão comprometida', value: 'hospital', icon: <IconAlertTriangle size={20} /> }
+        { text: t('emergency.q.vision_yes'), value: 'neutral', icon: <IconEye size={20} /> },
+        { text: t('emergency.q.vision_no'), value: 'hospital', icon: <IconAlertTriangle size={20} /> }
       ]
     },
     {
       id: 'trauma_type',
-      question: 'Que tipo de trauma ocorreu?',
+      question: t('emergency.q.trauma_type'),
       options: [
-        { text: 'Queda ou batida na boca', value: 'dental', icon: <IconTool size={20} /> },
-        { text: 'Acidente de carro ou moto', value: 'hospital', icon: <IconBuildingHospital size={20} /> },
-        { text: 'Trauma esportivo', value: 'dental', icon: <IconTool size={20} /> },
-        { text: 'Violência física', value: 'hospital', icon: <IconBuildingHospital size={20} /> }
+        { text: t('emergency.q.trauma_fall'), value: 'dental', icon: <IconTool size={20} /> },
+        { text: t('emergency.q.trauma_car'), value: 'hospital', icon: <IconBuildingHospital size={20} /> },
+        { text: t('emergency.q.trauma_sport'), value: 'dental', icon: <IconTool size={20} /> },
+        { text: t('emergency.q.trauma_violence'), value: 'hospital', icon: <IconBuildingHospital size={20} /> }
       ]
     }
   ]
@@ -145,12 +147,12 @@ const EmergencyChecklist = ({ isOpen, onClose }: EmergencyChecklistProps) => {
           <div className="emergency-checklist-header">
             <div className="emergency-checklist-title">
               <IconAlertTriangle size={24} className="emergency-icon" />
-              <h3>🚨 Avaliação de Emergência</h3>
+              <h3>{t('emergency.title')}</h3>
             </div>
             <button
               className="emergency-checklist-close"
               onClick={handleClose}
-              aria-label="Fechar checklist"
+              aria-label={t('emergency.closeAria')}
             >
               <IconX size={20} />
             </button>
@@ -165,7 +167,7 @@ const EmergencyChecklist = ({ isOpen, onClose }: EmergencyChecklistProps) => {
                 ></div>
               </div>
               <span className="progress-text">
-                Pergunta {currentQuestion + 1} de {questions.length}
+                {t('emergency.progress', { current: currentQuestion + 1, total: questions.length })}
               </span>
             </div>
 
@@ -193,18 +195,17 @@ const EmergencyChecklist = ({ isOpen, onClose }: EmergencyChecklistProps) => {
                 <button
                   className="emergency-back-button"
                   onClick={handleBack}
-                  aria-label="Voltar para pergunta anterior"
+                  aria-label={t('emergency.backAria')}
                 >
                   <IconArrowLeft size={20} />
-                  <span>Voltar</span>
+                  <span>{t('emergency.back')}</span>
                 </button>
               </div>
             )}
 
             <div className="emergency-warning">
               <p>
-                <strong>⚠️ Importante:</strong> Esta avaliação é para orientação inicial. 
-                Em caso de dúvida, sempre procure atendimento médico.
+                <Trans i18nKey="emergency.warning" components={{ b: <strong /> }} />
               </p>
             </div>
           </div>
@@ -215,20 +216,20 @@ const EmergencyChecklist = ({ isOpen, onClose }: EmergencyChecklistProps) => {
         isOpen={showDentalConfirm}
         onClose={() => setShowDentalConfirm(false)}
         onConfirm={handleDentalConfirm}
-        title="Problema Dental Identificado"
-        message="Parece ser um trauma no dente. Vamos continuar com as perguntas sobre o dente."
-        confirmText="Iniciar Avaliação Dental"
-        cancelText="Cancelar"
+        title={t('emergency.dentalTitle')}
+        message={t('emergency.dentalMessage')}
+        confirmText={t('emergency.dentalConfirm')}
+        cancelText={t('common.cancel')}
       />
 
       <ConfirmModal
         isOpen={showHospitalConfirm}
         onClose={() => setShowHospitalConfirm(false)}
         onConfirm={handleHospitalConfirm}
-        title="Emergência Hospitalar Identificada"
-        message={<strong>Isso é uma emergência. Ligue 192 (SAMU) agora.</strong>}
-        confirmText="Ligar 192 (SAMU)"
-        cancelText="Cancelar"
+        title={t('emergency.hospitalTitle')}
+        message={<strong>{t('emergency.hospitalMessage')}</strong>}
+        confirmText={t('emergency.hospitalConfirm')}
+        cancelText={t('common.cancel')}
       />
     </>
   )

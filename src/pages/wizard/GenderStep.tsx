@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useEffect } from 'react'
 import useWizardStore, { Gender } from '../../store/useWizardStore'
 import Card from '../../components/Card'
@@ -5,6 +6,7 @@ import CustomImage from '../../components/CustomImage'
 import FixedBottomButtons from '../../components/FixedBottomButtons'
 
 const GenderStep = () => {
+  const { t } = useTranslation()
   const { ageGroup, gender, setGender, setCurrentStep } = useWizardStore()
 
   useEffect(() => {
@@ -26,7 +28,7 @@ const GenderStep = () => {
   return (
     <div className="step-container">
       <div className="step-header">
-        <h2 className="step-title">Qual o sexo da pessoa?</h2>
+        <h2 className="step-title">{t('gender.title')}</h2>
       </div>
 
       <div className="selection-grid">
@@ -36,10 +38,10 @@ const GenderStep = () => {
         >
           <div className="card-content-horizontal">
             <div className="icon-wrapper">
-              <CustomImage type="female" size={64} className="selection-card-image" alt="Feminino" />
+              <CustomImage type="female" size={64} className="selection-card-image" alt={t('labels.gender.female')} />
             </div>
             <div className="card-text-content">
-              <h3 className="selection-card-title">Feminino</h3>
+              <h3 className="selection-card-title">{t('labels.gender.female')}</h3>
             </div>
           </div>
         </Card>
@@ -50,10 +52,10 @@ const GenderStep = () => {
         >
           <div className="card-content-horizontal">
             <div className="icon-wrapper">
-              <CustomImage type="male" size={64} className="selection-card-image" alt="Masculino" />
+              <CustomImage type="male" size={64} className="selection-card-image" alt={t('labels.gender.male')} />
             </div>
             <div className="card-text-content">
-              <h3 className="selection-card-title">Masculino</h3>
+              <h3 className="selection-card-title">{t('labels.gender.male')}</h3>
             </div>
           </div>
         </Card>
@@ -64,10 +66,10 @@ const GenderStep = () => {
         >
           <div className="card-content-horizontal">
             <div className="icon-wrapper">
-              <CustomImage type="neutral" size={64} className="selection-card-image" alt="Neutro" />
+              <CustomImage type="neutral" size={64} className="selection-card-image" alt={t('gender.neutralAlt')} />
             </div>
             <div className="card-text-content">
-              <h3 className="selection-card-title">Prefiro não informar</h3>
+              <h3 className="selection-card-title">{t('labels.gender.preferNot')}</h3>
             </div>
           </div>
         </Card>

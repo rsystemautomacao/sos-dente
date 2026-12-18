@@ -1,5 +1,6 @@
 import { useEffect, useRef, useMemo } from 'react'
 import toast from 'react-hot-toast'
+import { useTranslation } from 'react-i18next'
 import { logger } from '../../utils/logger'
 import { IconMapPin, IconFileText, IconCamera, IconPhoto, IconClock } from '@tabler/icons-react'
 import useWizardStore, { AccidentTimeRange } from '../../store/useWizardStore'
@@ -11,6 +12,7 @@ import FixedBottomButtons from '../../components/FixedBottomButtons'
 const { MAX_FILE_SIZE_MB, MAX_PHOTOS, ALLOWED_TYPES } = UPLOAD
 
 const DataCollectionStep = () => {
+  const { t } = useTranslation()
   const { 
     accidentTimeRange,
     setAccidentTimeRange,
@@ -50,24 +52,24 @@ const DataCollectionStep = () => {
 
   const validateAndAddFiles = (incoming: File[], current: File[]) => {
     if (current.length >= MAX_PHOTOS) {
-      toast.error(`Máximo de ${MAX_PHOTOS} fotos permitidas.`)
+      toast.error(t('data.maxPhotos', { max: MAX_PHOTOS }))
       return current
     }
     const valid: File[] = []
     for (const file of incoming) {
       if (!ALLOWED_TYPES.includes(file.type)) {
-        toast.error(`"${file.name}" não é uma imagem válida.`)
+        toast.error(t('data.invalidImage', { name: file.name }))
         continue
       }
       if (file.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
-        toast.error(`"${file.name}" excede ${MAX_FILE_SIZE_MB}MB.`)
+        toast.error(t('data.tooBig', { name: file.name, mb: MAX_FILE_SIZE_MB }))
         continue
       }
       valid.push(file)
     }
     const combined = [...current, ...valid]
     if (combined.length > MAX_PHOTOS) {
-      toast.error(`Máximo de ${MAX_PHOTOS} fotos. Apenas as primeiras foram adicionadas.`)
+      toast.error(t('data.maxFirst', { max: MAX_PHOTOS }))
       return combined.slice(0, MAX_PHOTOS)
     }
     return combined
@@ -112,7 +114,7 @@ const DataCollectionStep = () => {
   return (
     <div className="step-container">
       <div className="step-header">
-        <h2 className="step-title">Dados do Acidente</h2>
+        <h2 className="step-title">{t('data.title')}</h2>
       </div>
 
       <div className="data-collection-content">
@@ -120,7 +122,7 @@ const DataCollectionStep = () => {
           <div className="form-group">
             <label htmlFor="timeRange" className="form-label">
               <IconClock size={20} className="form-icon" />
-              Tempo do Acidente
+              {t('data.timeLabel')}
             </label>
             <select
               id="timeRange"
@@ -128,22 +130,22 @@ const DataCollectionStep = () => {
               value={accidentTimeRange || ''}
               onChange={(e) => setAccidentTimeRange(e.target.value as AccidentTimeRange)}
             >
-              <option value="">Selecione o tempo</option>
-              <option value="0-15">00 à 15 min</option>
-              <option value="15-30">15 à 30 min</option>
-              <option value="30-45">30 à 45 min</option>
-              <option value="45-60">45 à 60 min</option>
-              <option value="60-90">01:00 à 01:30 hrs</option>
-              <option value="90-120">01:30 à 02:00 hrs</option>
-              <option value="120+">Mais de 2 horas</option>
-              <option value="unknown">Não sei</option>
+              <option value="">{t('data.timePlaceholder')}</option>
+              <option value="0-15">{t('labels.time.0-15')}</option>
+              <option value="15-30">{t('labels.time.15-30')}</option>
+              <option value="30-45">{t('labels.time.30-45')}</option>
+              <option value="45-60">{t('labels.time.45-60')}</option>
+              <option value="60-90">{t('labels.time.60-90')}</option>
+              <option value="90-120">{t('labels.time.90-120')}</option>
+              <option value="120+">{t('labels.time.120+')}</option>
+              <option value="unknown">{t('data.timeUnknown')}</option>
             </select>
           </div>
 
           <div className="form-group">
             <label htmlFor="location" className="form-label">
               <IconMapPin size={20} className="form-icon" />
-              Local do Acidente
+              {t('data.locationLabel')}
             </label>
             <input
               type="text"
@@ -151,7 +153,7 @@ const DataCollectionStep = () => {
               className="form-input"
               value={accidentLocation}
               onChange={(e) => setAccidentLocation(e.target.value)}
-              placeholder="Ex: Escola, parque..."
+              placeholder={t('data.locationPlaceholder')}
               maxLength={200}
             />
           </div>
@@ -159,14 +161,14 @@ const DataCollectionStep = () => {
           <div className="form-group">
             <label htmlFor="observations" className="form-label">
               <IconFileText size={20} className="form-icon" />
-              Observações
+              {t('data.notesLabel')}
             </label>
             <textarea
               id="observations"
               className="form-textarea"
               value={observations}
               onChange={(e) => setObservations(e.target.value)}
-              placeholder="Descreva com mais detalhes sobre como e onde ocorreu o acidente."
+              placeholder={t('data.notesPlaceholder')}
               rows={4}
               maxLength={1000}
             />
@@ -175,7 +177,7 @@ const DataCollectionStep = () => {
           <div className="form-group">
             <label className="form-label">
               <IconCamera size={20} className="form-icon" />
-              Fotos (Opcional)
+              {t('data.photosLabel')}
             </label>
             
             <div className="photo-upload-buttons">
@@ -186,7 +188,7 @@ const DataCollectionStep = () => {
                 className="photo-button"
               >
                 <IconPhoto size={20} />
-                Escolher da Galeria
+                {t('data.gallery')}
               </Button>
               <Button
                 variant="outline"
@@ -195,28 +197,28 @@ const DataCollectionStep = () => {
                 className="photo-button"
               >
                 <IconCamera size={20} />
-                Tirar Foto
+                {t('data.takePhoto')}
               </Button>
             </div>
 
             {photos.length > 0 && (
               <div className="photo-preview">
                 <h4 className="photo-preview-title">
-                  Fotos ({photos.length})
+                  {t('data.photosCount', { n: photos.length })}
                 </h4>
                 <div className="photo-grid">
                   {photos.map((photo, index) => (
                     <div key={index} className="photo-item">
                       <img
                         src={previewUrls[index]}
-                        alt={`Foto ${index + 1}`}
+                        alt={t('data.photoAlt', { n: index + 1 })}
                         className="photo-thumbnail"
                       />
                       <button
                         type="button"
                         className="photo-remove"
                         onClick={() => removePhoto(index)}
-                        aria-label="Remover foto"
+                        aria-label={t('data.removePhoto')}
                       >
                         ×
                       </button>
@@ -239,7 +241,7 @@ const DataCollectionStep = () => {
             onClick={handleContinue}
             className="continue-button"
           >
-            Continuar
+            {t('common.continue')}
           </Button>
         </div>
       </div>

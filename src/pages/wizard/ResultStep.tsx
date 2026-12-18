@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { IconCheck, IconX, IconAlertTriangle, IconInfoCircle } from '@tabler/icons-react'
 import useWizardStore from '../../store/useWizardStore'
 import Card from '../../components/Card'
@@ -6,6 +7,7 @@ import FixedBottomButtons from '../../components/FixedBottomButtons'
 import { getResultMessage } from './getResultMessage'
 
 const ResultStep = () => {
+  const { t } = useTranslation()
   const {
     traumaType,
     foundPiece,
@@ -32,10 +34,10 @@ const ResultStep = () => {
   }
 
   const getUrgencyColor = () => {
-    switch (result.urgency) {
-      case 'Muito Urgente':
+    switch (result.urgencyLevel) {
+      case 'veryUrgent':
         return 'error'
-      case 'Urgente':
+      case 'urgent':
         return 'warning'
       default:
         return 'info'
@@ -67,7 +69,7 @@ const ResultStep = () => {
           <Card className="instructions-card">
             <h3 className="instructions-title">
               <IconCheck size={20} className="check-icon" />
-              O que fazer:
+              {t('result.whatToDo')}
             </h3>
             <ol className="instructions-list instructions-list--numbered">
               {result.doList.map((item, index) => (
@@ -83,7 +85,7 @@ const ResultStep = () => {
           <Card className="dont-do-card">
             <h3 className="instructions-title">
               <IconX size={20} className="x-icon" />
-              NÃO fazer:
+              {t('result.dontDo')}
             </h3>
             <ul className="instructions-list">
               {result.dontList.map((item, index) => (
@@ -98,10 +100,10 @@ const ResultStep = () => {
         <Card className="final-alert">
           <h3 className="alert-title">
             <IconAlertTriangle size={24} className="alert-icon" />
-            Orientações Finais
+            {t('result.finalTitle')}
           </h3>
           <p className="alert-message">
-            <strong>Procure um dentista o mais rápido possível.</strong> Todo trauma no dente precisa ser avaliado.
+            <strong>{t('result.finalStrong')}</strong> {t('result.finalRest')}
           </p>
         </Card>
 
@@ -112,7 +114,7 @@ const ResultStep = () => {
             onClick={handleContinue}
             className="continue-button"
           >
-            Continuar para Dados do Acidente
+            {t('result.continue')}
           </Button>
         </div>
       </div>

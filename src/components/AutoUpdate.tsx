@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import toast from 'react-hot-toast'
 import { logger } from '../utils/logger'
+import i18n from '../i18n'
 
 const AutoUpdate = () => {
   useEffect(() => {
@@ -26,7 +27,7 @@ const AutoUpdate = () => {
                   if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
                     // Nova versão disponível
                     toast.success(
-                      'Nova versão disponível! Recarregue a página para atualizar.',
+                      i18n.t('update.available'),
                       {
                         duration: 8000,
                         position: 'top-center',

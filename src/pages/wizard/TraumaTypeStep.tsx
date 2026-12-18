@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useEffect } from 'react'
 import useWizardStore, { TraumaType } from '../../store/useWizardStore'
 import Card from '../../components/Card'
@@ -5,6 +6,7 @@ import CustomImage from '../../components/CustomImage'
 import FixedBottomButtons from '../../components/FixedBottomButtons'
 
 const TraumaTypeStep = () => {
+  const { t } = useTranslation()
   const { traumaType, setTraumaType, setCurrentStep } = useWizardStore()
 
   useEffect(() => {
@@ -21,7 +23,7 @@ const TraumaTypeStep = () => {
   return (
     <div className="step-container">
       <div className="step-header">
-        <h2 className="step-title">Qual tipo de trauma ocorreu?</h2>
+        <h2 className="step-title">{t('traumaType.title')}</h2>
       </div>
 
       <div className="selection-grid">
@@ -31,10 +33,10 @@ const TraumaTypeStep = () => {
         >
           <div className="card-content-horizontal">
             <div className="icon-wrapper">
-              <CustomImage type="fracture" size={64} className="selection-card-image" alt="Fratura" />
+              <CustomImage type="fracture" size={64} className="selection-card-image" alt={t('traumaLabels.fracture.technical')} />
             </div>
             <div className="card-text-content">
-              <h3 className="selection-card-title">O dente quebrou</h3>
+              <h3 className="selection-card-title">{t('traumaType.fracture')}</h3>
             </div>
           </div>
         </Card>
@@ -45,10 +47,10 @@ const TraumaTypeStep = () => {
         >
           <div className="card-content-horizontal">
             <div className="icon-wrapper">
-              <CustomImage type="avulsion" size={64} className="selection-card-image" alt="Avulsão" />
+              <CustomImage type="avulsion" size={64} className="selection-card-image" alt={t('traumaLabels.avulsion.technical')} />
             </div>
             <div className="card-text-content">
-              <h3 className="selection-card-title">O dente saiu inteiro</h3>
+              <h3 className="selection-card-title">{t('traumaType.avulsion')}</h3>
             </div>
           </div>
         </Card>
@@ -59,10 +61,10 @@ const TraumaTypeStep = () => {
         >
           <div className="card-content-horizontal">
             <div className="icon-wrapper">
-              <CustomImage type="luxation" size={64} className="selection-card-image" alt="Luxação" />
+              <CustomImage type="luxation" size={64} className="selection-card-image" alt={t('traumaLabels.luxation.technical')} />
             </div>
             <div className="card-text-content">
-              <h3 className="selection-card-title">Está mole ou deslocado</h3>
+              <h3 className="selection-card-title">{t('traumaType.luxation')}</h3>
             </div>
           </div>
         </Card>
@@ -73,10 +75,10 @@ const TraumaTypeStep = () => {
         >
           <div className="card-content-horizontal">
             <div className="icon-wrapper">
-              <CustomImage type="bleeding" size={64} className="selection-card-image" alt="Sangramento" />
+              <CustomImage type="bleeding" size={64} className="selection-card-image" alt={t('traumaLabels.bleeding.technical')} />
             </div>
             <div className="card-text-content">
-              <h3 className="selection-card-title">Sangramento na gengiva/lábios</h3>
+              <h3 className="selection-card-title">{t('traumaType.bleeding')}</h3>
             </div>
           </div>
         </Card>
@@ -87,10 +89,10 @@ const TraumaTypeStep = () => {
         >
           <div className="card-content-horizontal">
             <div className="icon-wrapper">
-              <CustomImage type="other" size={64} className="selection-card-image" alt="Outro" />
+              <CustomImage type="other" size={64} className="selection-card-image" alt={t('traumaLabels.other.technical')} />
             </div>
             <div className="card-text-content">
-              <h3 className="selection-card-title">Outro</h3>
+              <h3 className="selection-card-title">{t('traumaType.other')}</h3>
             </div>
           </div>
         </Card>

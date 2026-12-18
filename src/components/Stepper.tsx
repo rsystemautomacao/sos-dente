@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next'
+
 interface StepperProps {
   currentStep: number
   totalSteps: number
@@ -6,6 +8,8 @@ interface StepperProps {
 }
 
 const Stepper = ({ currentStep, totalSteps: _totalSteps, steps, onStepClick }: StepperProps) => {
+  const { t } = useTranslation()
+
   const handleStepClick = (stepIndex: number) => {
     // Só permite navegar para etapas já preenchidas (anteriores à atual)
     if (stepIndex < currentStep && onStepClick) {
@@ -20,7 +24,7 @@ const Stepper = ({ currentStep, totalSteps: _totalSteps, steps, onStepClick }: S
       <div className="wizard-stepper-info">
         <span className="wizard-stepper-label">{steps[currentStep]}</span>
         <span className="wizard-stepper-count">
-          Passo {currentStep + 1} de {steps.length}
+          {t('stepper.step', { current: currentStep + 1, total: steps.length })}
         </span>
       </div>
 
@@ -41,7 +45,7 @@ const Stepper = ({ currentStep, totalSteps: _totalSteps, steps, onStepClick }: S
               className={`wizard-stepper-dot ${isActive ? 'active' : ''} ${isCompleted ? 'completed' : ''}`}
               onClick={() => handleStepClick(index)}
               disabled={!isClickable}
-              aria-label={`${step}${isCompleted ? ' (concluído)' : isActive ? ' (etapa atual)' : ''}`}
+              aria-label={`${step}${isCompleted ? t('stepper.completed') : isActive ? t('stepper.current') : ''}`}
               aria-current={isActive ? 'step' : undefined}
               title={step}
             />

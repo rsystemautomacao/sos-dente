@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import i18n from '../i18n'
 
 interface CustomImageProps {
   type: 'baby' | 'child' | 'adolescent' | 'female' | 'male' | 'neutral' | 'fracture' | 'avulsion' | 'luxation' | 'bleeding' | 'other' | 'milk' | 'saline' | 'saliva' | 'water' | 'paper' | 'emergency'
@@ -91,7 +92,7 @@ const CustomImage = ({ type, size = 64, className = '', alt = '' }: CustomImageP
   return (
     <img
       src={getImageSrc()}
-      alt={alt || `Imagem ${type}`}
+      alt={alt || i18n.t('image.fallbackAlt', { type })}
       width={size}
       height={size}
       className={className}

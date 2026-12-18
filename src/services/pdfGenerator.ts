@@ -1,6 +1,6 @@
 import type jsPDF from 'jspdf'
-import type { TraumaType } from '../store/useWizardStore'
-import { TRAUMA_LABELS } from '../constants/traumaLabels'
+import i18n, { getCurrentLocaleTag } from '../i18n'
+import { getTraumaLabel, isTraumaType } from '../constants/traumaLabels'
 
 export interface TraumaData {
   ageGroup: string | null
@@ -101,7 +101,7 @@ export class PDFGenerator {
     this.doc.setFontSize(20)
     this.doc.setFont('helvetica', 'bold')
     this.doc.setTextColor(41, 128, 185) // Azul
-    this.doc.text('RELATÓRIO DE TRAUMA DENTÁRIO', this.doc.internal.pageSize.getWidth() / 2, yPosition, { align: 'center' })
+    this.doc.text(i18n.t('pdf.title'), this.doc.internal.pageSize.getWidth() / 2, yPosition, { align: 'center' })
     
     yPosition += 6 // Reduzido espaçamento
     
@@ -109,7 +109,7 @@ export class PDFGenerator {
     this.doc.setFontSize(10)
     this.doc.setFont('helvetica', 'normal')
     this.doc.setTextColor(100, 100, 100)
-    this.doc.text('SOS Dente - Avaliação de Emergência', this.doc.internal.pageSize.getWidth() / 2, yPosition, { align: 'center' })
+    this.doc.text(i18n.t('pdf.subtitle'), this.doc.internal.pageSize.getWidth() / 2, yPosition, { align: 'center' })
     
     yPosition += 5 // Reduzido espaçamento
     
@@ -117,14 +117,14 @@ export class PDFGenerator {
     this.doc.setFontSize(8)
     this.doc.setTextColor(150, 150, 150)
     const now = new Date()
-    const dateStr = now.toLocaleDateString('pt-BR', { 
+    const dateStr = now.toLocaleDateString(getCurrentLocaleTag(), { 
       day: '2-digit', 
       month: '2-digit', 
       year: 'numeric',
       hour: '2-digit',
       minute: '2-digit'
     })
-    this.doc.text(`Gerado em: ${dateStr}`, this.doc.internal.pageSize.getWidth() / 2, yPosition, { align: 'center' })
+    this.doc.text(i18n.t('pdf.generatedAt', { date: dateStr }), this.doc.internal.pageSize.getWidth() / 2, yPosition, { align: 'center' })
   }
 
   private addTraumaInfo(data: TraumaData, yPosition: number, contentWidth: number): number {
@@ -132,7 +132,7 @@ export class PDFGenerator {
     this.doc.setFontSize(14)
     this.doc.setFont('helvetica', 'bold')
     this.doc.setTextColor(41, 128, 185)
-    this.doc.text('INFORMAÇÕES DO TRAUMA', 15, yPosition)
+    this.doc.text(i18n.t('pdf.infoTitle'), 15, yPosition)
     yPosition += 5 // Reduzido espaçamento
 
     // Linha separadora
@@ -146,42 +146,45 @@ export class PDFGenerator {
     this.doc.setFont('helvetica', 'normal')
     this.doc.setTextColor(50, 50, 50)
 
-    const traumaLabel = data.traumaType && data.traumaType in TRAUMA_LABELS
-      ? TRAUMA_LABELS[data.traumaType as TraumaType]
-      : null
+    const traumaLabel = isTraumaType(data.traumaType) ? getTraumaLabel(data.traumaType) : null
+    const t = (key: string) => i18n.t(key)
+    const notInformed = t('labels.age.notInformed')
 
+    // Textos já traduzidos para o idioma atual (os valores guardados continuam
+    // sendo códigos, como 'baby' ou '0-15').
     const genderMap: { [key: string]: string } = {
-      'female': 'Feminino',
-      'male': 'Masculino',
-      'other': 'Prefiro não informar'
+      'female': t('labels.gender.female'),
+      'male': t('labels.gender.male'),
+      'prefer-not-to-say': t('labels.gender.preferNot'),
+      'other': t('labels.gender.preferNot')
     }
 
     const ageMap: { [key: string]: string } = {
-      'baby': '0 a 5 anos',
-      'child': '6 a 12 anos',
-      'adolescent': 'Maior que 12 anos'
+      'baby': t('labels.age.baby'),
+      'child': t('labels.age.child'),
+      'adolescent': t('labels.age.adolescent')
     }
 
     const timeRangeMap: { [key: string]: string } = {
-      '0-15': '00 à 15 min',
-      '15-30': '15 à 30 min',
-      '30-45': '30 à 45 min',
-      '45-60': '45 à 60 min',
-      '60-90': '01:00 à 01:30 hrs',
-      '90-120': '01:30 à 02:00 hrs',
-      '120+': 'Mais de 2 horas',
-      'unknown': 'Não sei informar'
+      '0-15': t('labels.time.0-15'),
+      '15-30': t('labels.time.15-30'),
+      '30-45': t('labels.time.30-45'),
+      '45-60': t('labels.time.45-60'),
+      '60-90': t('labels.time.60-90'),
+      '90-120': t('labels.time.90-120'),
+      '120+': t('labels.time.120+'),
+      'unknown': t('labels.time.unknown')
     }
 
     const infoItems = [
-      { label: 'Faixa Etária:', value: ageMap[data.ageGroup || ''] || data.ageGroup || 'Não informado' },
-      { label: 'Sexo:', value: genderMap[data.gender || ''] || data.gender || 'Não informado' },
-      ...(data.toothType ? [{ label: 'Tipo de Dente:', value: data.toothType === 'baby' ? 'Dente de Leite' : data.toothType === 'permanent' ? 'Dente Permanente' : 'Não Identificado' }] : []),
-      { label: 'Tipo de Trauma:', value: traumaLabel ? `${traumaLabel.technical} (${traumaLabel.plain})` : data.traumaType || 'Não informado' },
-      ...(data.accidentTimeRange ? [{ label: 'Tempo do Acidente:', value: timeRangeMap[data.accidentTimeRange] || data.accidentTimeRange }] : []),
-      ...(data.accidentTimeRange === 'unknown' ? [{ label: 'Atenção:', value: 'Como não se sabe há quanto tempo foi o acidente, procure o dentista agora.' }] : []),
-      ...(data.accidentLocation ? [{ label: 'Local do Acidente:', value: data.accidentLocation }] : []),
-      ...(data.observations ? [{ label: 'Observações:', value: data.observations }] : [])
+      { label: t('pdf.age'), value: ageMap[data.ageGroup || ''] || data.ageGroup || notInformed },
+      { label: t('pdf.sex'), value: genderMap[data.gender || ''] || data.gender || notInformed },
+      ...(data.toothType ? [{ label: t('pdf.tooth'), value: data.toothType === 'baby' ? t('labels.tooth.baby') : data.toothType === 'permanent' ? t('labels.tooth.permanent') : t('labels.tooth.unidentified') }] : []),
+      { label: t('pdf.trauma'), value: traumaLabel ? `${traumaLabel.technical} (${traumaLabel.plain})` : data.traumaType || notInformed },
+      ...(data.accidentTimeRange ? [{ label: t('pdf.time'), value: timeRangeMap[data.accidentTimeRange] || data.accidentTimeRange }] : []),
+      ...(data.accidentTimeRange === 'unknown' ? [{ label: t('pdf.attention'), value: t('maps.unknownTimeNote') }] : []),
+      ...(data.accidentLocation ? [{ label: t('pdf.location'), value: data.accidentLocation }] : []),
+      ...(data.observations ? [{ label: t('pdf.notes'), value: data.observations }] : [])
     ]
 
     for (const item of infoItems) {
@@ -217,7 +220,7 @@ export class PDFGenerator {
     this.doc.setFontSize(14)
     this.doc.setFont('helvetica', 'bold')
     this.doc.setTextColor(41, 128, 185)
-    this.doc.text('FOTOS DO TRAUMA', 15, yPosition)
+    this.doc.text(i18n.t('pdf.photosTitle'), 15, yPosition)
     yPosition += 4 // Reduzido espaçamento
 
     // Linha separadora
@@ -277,7 +280,7 @@ export class PDFGenerator {
           this.doc.setFontSize(4)
           this.doc.setFont('helvetica', 'normal')
           this.doc.setTextColor(100, 100, 100)
-          this.doc.text(`Foto ${photoIndex + 1}`, xPos + photoSize/2, yPos + photoSize + 0.5, { align: 'center' })
+          this.doc.text(i18n.t('pdf.photo', { n: photoIndex + 1 }), xPos + photoSize/2, yPos + photoSize + 0.5, { align: 'center' })
 
         } catch (error) {
           console.error(`Erro ao processar foto ${photoIndex + 1}:`, error)
@@ -286,7 +289,7 @@ export class PDFGenerator {
           this.doc.rect(xPos, yPos, photoSize, photoSize, 'F')
           this.doc.setFontSize(4)
           this.doc.setTextColor(150, 150, 150)
-          this.doc.text('Erro ao carregar', xPos + photoSize/2, yPos + photoSize/2, { align: 'center' })
+          this.doc.text(i18n.t('pdf.photoError'), xPos + photoSize/2, yPos + photoSize/2, { align: 'center' })
         }
       }
     }
@@ -300,7 +303,7 @@ export class PDFGenerator {
       this.doc.setFontSize(8)
       this.doc.setFont('helvetica', 'italic')
       this.doc.setTextColor(150, 150, 150)
-      this.doc.text(`Nota: Mostrando as primeiras ${maxPhotos} fotos de ${photos.length} total`, 15, yPosition)
+      this.doc.text(i18n.t('pdf.photoLimit', { max: maxPhotos, total: photos.length }), 15, yPosition)
       yPosition += 4
     }
 
@@ -332,11 +335,11 @@ export class PDFGenerator {
     this.doc.setFont('helvetica', 'normal')
     this.doc.setTextColor(150, 150, 150)
     
-    const footerText = 'SOS Dente - Aplicativo de Emergência Odontológica'
+    const footerText = i18n.t('pdf.footer1')
     this.doc.text(footerText, this.doc.internal.pageSize.getWidth() / 2, yPosition, { align: 'center' })
     
     yPosition += 4 // Reduzido espaçamento
-    this.doc.text('Este relatório foi gerado automaticamente pelo aplicativo', this.doc.internal.pageSize.getWidth() / 2, yPosition, { align: 'center' })
+    this.doc.text(i18n.t('pdf.footer2'), this.doc.internal.pageSize.getWidth() / 2, yPosition, { align: 'center' })
   }
 
   private splitTextToSize(text: string, maxWidth: number): string[] {

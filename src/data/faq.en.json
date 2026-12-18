@@ -1,0 +1,102 @@
+{
+  "faq": [
+    {
+      "id": 1,
+      "question": "What is dental trauma?",
+      "answer": "Dental trauma is any injury that affects the teeth, gums, lips or bones of the mouth. It can happen from falls, sports accidents, fights or other impacts to the face.",
+      "keywords": [
+        "trauma",
+        "injury",
+        "tooth",
+        "gum",
+        "mouth"
+      ]
+    },
+    {
+      "id": 2,
+      "question": "Which places carry the highest risk?",
+      "answer": "The most common places for dental trauma are: schools, parks, sports courts, swimming pools, playgrounds and during physical activities without proper protection.",
+      "keywords": [
+        "school",
+        "park",
+        "sport",
+        "pool",
+        "risk",
+        "place"
+      ]
+    },
+    {
+      "id": 3,
+      "question": "How can dental trauma be prevented?",
+      "answer": "Use mouthguards during sports, avoid biting hard objects, keep the home safe for children, and use seat belts and helmets when needed.",
+      "keywords": [
+        "prevention",
+        "mouthguard",
+        "safety",
+        "helmet",
+        "seat belt"
+      ]
+    },
+    {
+      "id": 4,
+      "question": "When should I call SAMU?",
+      "answer": "Call SAMU (192, Brazil's emergency medical service) immediately if there is: heavy bleeding, loss of consciousness, facial fractures, difficulty breathing or swallowing, or if the trauma is very serious.",
+      "keywords": [
+        "SAMU",
+        "192",
+        "emergency",
+        "bleeding",
+        "consciousness",
+        "fracture"
+      ]
+    },
+    {
+      "id": 5,
+      "question": "What follow-up is needed after trauma?",
+      "answer": "After the trauma, it is essential to: see a dentist within 24 hours, get X-ray exams, follow up for 6-12 months, watch for symptoms, and go back to the dentist if there are any changes.",
+      "keywords": [
+        "follow-up",
+        "appointment",
+        "x-ray",
+        "symptoms",
+        "return"
+      ]
+    },
+    {
+      "id": 6,
+      "question": "A baby tooth fell out, what should I do?",
+      "answer": "For avulsed baby teeth: do not put them back in the mouth, control the bleeding with gauze, and take the child to the dentist immediately. Baby teeth are not replanted.",
+      "keywords": [
+        "baby tooth",
+        "avulsion",
+        "child",
+        "bleeding",
+        "dentist"
+      ]
+    },
+    {
+      "id": 7,
+      "question": "How do I store a broken tooth?",
+      "answer": "Collect all the fragments, rinse with clean water, and store them in milk, saline solution or saliva (spat into a cup). Do not use tap water, alcohol or soap. See a dentist as soon as possible.",
+      "keywords": [
+        "fragment",
+        "milk",
+        "saline",
+        "saliva",
+        "storage"
+      ]
+    },
+    {
+      "id": 8,
+      "question": "A permanent tooth came out, can I put it back?",
+      "answer": "Yes, for permanent teeth: hold it by the crown (the white part), rinse it quickly with water (≤10 seconds), and try to put it back in place. If you cannot, store it in milk/saline/saliva (spat into a cup) and see a dentist within 30 minutes.",
+      "keywords": [
+        "permanent",
+        "replant",
+        "crown",
+        "rinse",
+        "30 minutes"
+      ]
+    }
+  ]
+}

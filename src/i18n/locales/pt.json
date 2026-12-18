@@ -1,0 +1,646 @@
+{
+  "common": {
+    "yes": "Sim",
+    "no": "Não",
+    "dontKnow": "Não sei",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "continue": "Continuar",
+    "back": "Voltar",
+    "close": "Fechar"
+  },
+  "language": {
+    "change": "Idioma",
+    "pt": "Português",
+    "en": "English",
+    "es": "Español"
+  },
+  "header": {
+    "home": "SOS Dente",
+    "wizard": "Avaliação de Trauma",
+    "faq": "Dúvidas Frequentes",
+    "ebook": "E-book"
+  },
+  "menu": {
+    "title": "Menu",
+    "open": "Abrir menu",
+    "close": "Fechar menu",
+    "home": "Início",
+    "faq": "Dúvidas Frequentes",
+    "ebook": "E-book",
+    "about": "Sobre"
+  },
+  "home": {
+    "imageAlt": "Novo Trauma",
+    "traumaTitle": "Houve um Trauma",
+    "inProgress": "Você tem uma avaliação em andamento, salva neste aparelho.",
+    "startDescription": "Clique aqui para iniciar a avaliação completa do trauma dental e receber orientações específicas",
+    "continue": "Continuar Avaliação",
+    "restart": "Recomeçar do zero",
+    "start": "Iniciar Avaliação",
+    "emergencyTitle": "🚨 EMERGÊNCIA?",
+    "emergencyText": "Se a situação for grave, clique aqui para classificar o tipo de emergência.",
+    "emergencyButton": "Classificar Emergência",
+    "restartTitle": "Recomeçar avaliação",
+    "restartMessage": "Deseja apagar a avaliação em andamento e começar do zero? Essa ação não pode ser desfeita.",
+    "restartConfirm": "Sim, recomeçar"
+  },
+  "wizard": {
+    "steps": [
+      "Início",
+      "Idade",
+      "Sexo",
+      "Tipo de Dente",
+      "Tipo de Trauma",
+      "Perguntas Específicas",
+      "Orientações",
+      "Dados",
+      "Localização"
+    ]
+  },
+  "stepper": {
+    "step": "Passo {{current}} de {{total}}",
+    "completed": " (concluído)",
+    "current": " (etapa atual)"
+  },
+  "fixed": {
+    "backAria": "Voltar para página anterior",
+    "backTitle": "Voltar",
+    "homeAria": "Voltar ao início",
+    "homeTitle": "Início",
+    "sosAria": "Ligar para o SAMU (192)",
+    "sosTitle": "SOS 192 - SAMU",
+    "confirmTitle": "Voltar ao Início",
+    "confirmMessage": "Deseja voltar ao início? Seu progresso fica salvo neste aparelho e você poderá continuar depois.",
+    "confirmYes": "Sim, voltar"
+  },
+  "labels": {
+    "age": {
+      "baby": "0 a 5 anos",
+      "child": "6 a 12 anos",
+      "adolescent": "Maior que 12 anos",
+      "notInformed": "Não informado"
+    },
+    "gender": {
+      "female": "Feminino",
+      "male": "Masculino",
+      "preferNot": "Prefiro não informar"
+    },
+    "tooth": {
+      "baby": "Dente de Leite",
+      "permanent": "Dente Permanente",
+      "unidentified": "Não Identificado"
+    },
+    "time": {
+      "0-15": "00 à 15 min",
+      "15-30": "15 à 30 min",
+      "30-45": "30 à 45 min",
+      "45-60": "45 à 60 min",
+      "60-90": "01:00 à 01:30 hrs",
+      "90-120": "01:30 à 02:00 hrs",
+      "120+": "Mais de 2 horas",
+      "unknown": "Não sei informar"
+    }
+  },
+  "traumaLabels": {
+    "fracture": {
+      "technical": "Fratura",
+      "plain": "dente quebrado"
+    },
+    "avulsion": {
+      "technical": "Avulsão",
+      "plain": "dente que saiu inteiro"
+    },
+    "luxation": {
+      "technical": "Luxação",
+      "plain": "dente mole ou deslocado"
+    },
+    "bleeding": {
+      "technical": "Sangramento",
+      "plain": "na gengiva ou nos lábios"
+    },
+    "other": {
+      "technical": "Outro",
+      "plain": "outro tipo de trauma"
+    }
+  },
+  "age": {
+    "title": "Qual a faixa etária da pessoa?",
+    "babyDesc": "Dentes de leite",
+    "childDesc": "Troca dentária",
+    "adolescentDesc": "Dentes permanentes"
+  },
+  "gender": {
+    "title": "Qual o sexo da pessoa?",
+    "neutralAlt": "Neutro"
+  },
+  "tooth": {
+    "title": "Que tipo de dente foi afetado?",
+    "subtitle": "Para crianças de 6 a 12 anos, é importante identificar se é dente de leite ou permanente",
+    "babyDesc": "Dente temporário que ainda não caiu",
+    "permanentDesc": "Dente definitivo que já nasceu",
+    "unknown": "Não Sei",
+    "unknownDesc": "Não tenho certeza do tipo de dente"
+  },
+  "traumaType": {
+    "title": "Qual tipo de trauma ocorreu?",
+    "fracture": "O dente quebrou",
+    "avulsion": "O dente saiu inteiro",
+    "luxation": "Está mole ou deslocado",
+    "bleeding": "Sangramento na gengiva/lábios",
+    "other": "Outro"
+  },
+  "questions": {
+    "title": "Perguntas Específicas",
+    "foundPiece": "Você encontrou o pedaço do dente?",
+    "storagePiece": "Onde guardou o pedaço?",
+    "foundTooth": "Você encontrou o dente?",
+    "storageTooth": "Onde foi armazenado?",
+    "milk": "Leite",
+    "saline": "Soro",
+    "saliva": "Saliva",
+    "water": "Água",
+    "paper": "Papel/Pano",
+    "loose": "O dente está mole ou deslocado?",
+    "bleeding": "Há sangramento?",
+    "otherTitle": "Avaliação Necessária",
+    "noType": "Erro: Tipo de trauma não selecionado"
+  },
+  "result": {
+    "whatToDo": "O que fazer:",
+    "dontDo": "NÃO fazer:",
+    "finalTitle": "Orientações Finais",
+    "finalStrong": "Procure um dentista o mais rápido possível.",
+    "finalRest": "Todo trauma no dente precisa ser avaliado.",
+    "continue": "Continuar para Dados do Acidente"
+  },
+  "urgency": {
+    "veryUrgent": "Muito Urgente",
+    "urgent": "Urgente",
+    "moderate": "Moderado"
+  },
+  "msg": {
+    "fx": {
+      "good": {
+        "title": "Boa escolha!",
+        "message": "Leve o fragmento ao dentista o quanto antes.",
+        "do": [
+          "Mantenha o fragmento dentro do líquido até a consulta",
+          "Leve o fragmento e a pessoa ao dentista o quanto antes"
+        ],
+        "dont": [
+          "Não deixe o fragmento secar",
+          "Não use sabão ou álcool para limpar o fragmento"
+        ]
+      },
+      "water": {
+        "title": "Atenção!",
+        "message": "Água não é ideal. Vá ao dentista urgentemente.",
+        "do": [
+          "Troque a água por leite, soro fisiológico ou saliva (cuspida em um copo), se possível",
+          "Leve o fragmento e a pessoa ao dentista com urgência"
+        ],
+        "dont": [
+          "Não deixe o fragmento parado na água por muito tempo"
+        ]
+      },
+      "unknown": {
+        "title": "Atenção!",
+        "message": "Coloque o fragmento agora em leite ou soro. Vá ao dentista urgentemente.",
+        "do": [
+          "Coloque o fragmento agora em leite ou soro fisiológico",
+          "Leve o fragmento e a pessoa ao dentista com urgência"
+        ],
+        "dont": [
+          "Não deixe o fragmento seco nem parado na água"
+        ]
+      },
+      "paper": {
+        "title": "Cuidado!",
+        "message": "Evite pano ou papel seco. Leve ao dentista mesmo assim.",
+        "do": [
+          "Coloque o fragmento em leite, soro fisiológico ou saliva (cuspida em um copo) antes de sair de casa",
+          "Leve ao dentista o quanto antes"
+        ],
+        "dont": [
+          "Não guarde o fragmento seco em papel ou pano"
+        ]
+      },
+      "notFound": {
+        "title": "Importante!",
+        "message": "Mesmo sem o fragmento, procure um dentista para avaliação completa.",
+        "do": [
+          "Enxágue a boca com água limpa",
+          "Aplique uma compressa fria por fora do rosto se houver inchaço",
+          "Procure um dentista para avaliação completa, mesmo sem o fragmento"
+        ],
+        "dont": [
+          "Não morda ou mastigue do lado do dente afetado",
+          "Não ignore a situação mesmo sem dor aparente"
+        ]
+      }
+    },
+    "av": {
+      "good": {
+        "title": "Boa conduta!",
+        "message": "Vá ao dentista imediatamente.",
+        "do": [
+          "Mantenha o dente sempre dentro do líquido até a consulta",
+          "Vá ao dentista imediatamente — quanto antes, maior a chance de reimplante"
+        ],
+        "dont": [
+          "Não toque na raiz do dente, apenas na coroa (parte branca)",
+          "Não tente limpar o dente com sabão ou álcool"
+        ]
+      },
+      "water": {
+        "title": "Atenção!",
+        "message": "Água não é recomendada. Vá ao dentista agora.",
+        "do": [
+          "Troque a água por leite, soro fisiológico ou saliva (cuspida em um copo), se possível",
+          "Vá ao dentista agora"
+        ],
+        "dont": [
+          "Não deixe o dente fora de um líquido adequado"
+        ]
+      },
+      "unknown": {
+        "title": "Atenção!",
+        "message": "Coloque o dente agora em leite ou soro. Vá ao dentista agora.",
+        "do": [
+          "Coloque o dente agora em leite ou soro fisiológico",
+          "Vá ao dentista agora"
+        ],
+        "dont": [
+          "Não deixe o dente seco nem fora de um líquido adequado"
+        ]
+      },
+      "paper": {
+        "title": "Urgente!",
+        "message": "Evite pano ou papel seco. Vá ao dentista imediatamente.",
+        "do": [
+          "Coloque o dente em leite, soro fisiológico ou saliva (cuspida em um copo) antes de sair de casa",
+          "Vá ao dentista imediatamente"
+        ],
+        "dont": [
+          "Não guarde o dente seco em papel ou pano"
+        ]
+      },
+      "notFound": {
+        "title": "Urgente!",
+        "message": "Leve a criança imediatamente ao dentista.",
+        "do": [
+          "Controle o sangramento com uma gaze limpa, fazendo leve pressão no local",
+          "Aplique compressa fria por fora da boca para reduzir o inchaço",
+          "Leve a criança imediatamente ao dentista, mesmo sem o dente"
+        ],
+        "dont": [
+          "Não perca tempo procurando o dente — a rapidez no atendimento é o mais importante"
+        ]
+      }
+    },
+    "lx": {
+      "loose": {
+        "title": "Atenção!",
+        "message": "Pode haver lesão no osso ou gengiva. Vá ao dentista para reposicionamento.",
+        "do": [
+          "Evite mastigar do lado do dente afetado",
+          "Mantenha a boca limpa",
+          "Procure o dentista para reposicionamento o quanto antes"
+        ],
+        "dont": [
+          "Não tente recolocar ou forçar o dente na posição",
+          "Não morda alimentos duros"
+        ]
+      },
+      "firm": {
+        "title": "Observar!",
+        "message": "Observe sintomas e procure um dentista assim que possível.",
+        "do": [
+          "Observe a região nos próximos dias",
+          "Procure um dentista assim que possível para avaliação"
+        ],
+        "dont": [
+          "Não ignore dor, inchaço ou escurecimento do dente que aparecer depois"
+        ]
+      }
+    },
+    "bl": {
+      "yes": {
+        "title": "Primeiros Socorros!",
+        "message": "Lave a região com água limpa, comprima com gaze e vá ao dentista/médico.",
+        "do": [
+          "Lave a região com água limpa",
+          "Comprima o local com gaze limpa por alguns minutos",
+          "Aplique compressa fria por fora da boca se houver inchaço"
+        ],
+        "dont": [
+          "Não use algodão — os fiapos grudam no ferimento",
+          "Não peça para a pessoa bochechar com força"
+        ]
+      },
+      "no": {
+        "title": "Atenção!",
+        "message": "Mesmo sem sangramento, lesões internas podem existir. Avaliação profissional é essencial.",
+        "do": [
+          "Observe a região nas próximas horas",
+          "Procure avaliação profissional para descartar lesões internas"
+        ],
+        "dont": [
+          "Não ignore inchaço, sensibilidade ou mudança de cor que aparecer depois"
+        ]
+      }
+    },
+    "other": {
+      "title": "Avaliação Necessária!",
+      "message": "Procure um dentista para avaliação detalhada.",
+      "do": [
+        "Observe a região e os sintomas apresentados",
+        "Procure um dentista para avaliação detalhada"
+      ]
+    },
+    "general": {
+      "title": "Orientações Gerais",
+      "message": "Procure um dentista para avaliação profissional.",
+      "do": [
+        "Procure um dentista para avaliação profissional"
+      ]
+    }
+  },
+  "data": {
+    "title": "Dados do Acidente",
+    "timeLabel": "Tempo do Acidente",
+    "timePlaceholder": "Selecione o tempo",
+    "timeUnknown": "Não sei",
+    "locationLabel": "Local do Acidente",
+    "locationPlaceholder": "Ex: Escola, parque...",
+    "notesLabel": "Observações",
+    "notesPlaceholder": "Descreva com mais detalhes sobre como e onde ocorreu o acidente.",
+    "photosLabel": "Fotos (Opcional)",
+    "gallery": "Escolher da Galeria",
+    "takePhoto": "Tirar Foto",
+    "photosCount": "Fotos ({{n}})",
+    "photoAlt": "Foto {{n}}",
+    "removePhoto": "Remover foto",
+    "maxPhotos": "Máximo de {{max}} fotos permitidas.",
+    "invalidImage": "\"{{name}}\" não é uma imagem válida.",
+    "tooBig": "\"{{name}}\" excede {{mb}}MB.",
+    "maxFirst": "Máximo de {{max}} fotos. Apenas as primeiras foram adicionadas."
+  },
+  "maps": {
+    "title": "Encontre Ajuda Próxima",
+    "summaryTitle": "Resumo do Trauma",
+    "highlightLabel": "Tipo de trauma identificado",
+    "ageLabel": "Faixa Etária",
+    "sexLabel": "Sexo",
+    "toothLabel": "Tipo de Dente",
+    "timeLabel": "Tempo do Acidente",
+    "unknownTimeNote": "Como não se sabe há quanto tempo foi o acidente, procure o dentista agora.",
+    "placeLabel": "Local",
+    "notesLabel": "Observações",
+    "photosTitle": "Fotos do Trauma ({{n}})",
+    "enlargedAlt": "Foto ampliada",
+    "reportTitle": "Baixar Relatório",
+    "reportDesc": "PDF com todos os dados para enviar ao dentista",
+    "generating": "Gerando PDF...",
+    "downloadPdf": "Baixar PDF",
+    "dentistsTitle": "Dentistas Próximos",
+    "dentistsDesc": "Encontre dentistas e clínicas próximas",
+    "dentistsBtn": "Buscar Dentistas",
+    "upaTitle": "UPAs e Hospitais",
+    "upaDesc": "Encontre unidades de emergência próximas",
+    "upaBtn": "Buscar UPAs",
+    "samuTitle": "Ligar SAMU",
+    "samuDesc": "Em caso de emergência",
+    "samuBtn": "Ligar 192",
+    "finish": "Finalizar",
+    "finishTitle": "Finalizar Avaliação",
+    "finishMessage": "Tem certeza que deseja finalizar a avaliação? Você será redirecionado para a página inicial.",
+    "finishConfirm": "Sim, Finalizar",
+    "openingDentists": "Abrindo {{app}} para dentistas próximos...",
+    "openingUpas": "Abrindo {{app}} para UPAs próximas...",
+    "generatingToast": "Gerando PDF com todos os dados...",
+    "pdfOk": "PDF gerado e baixado com sucesso!",
+    "pdfError": "Erro ao gerar PDF. Tente novamente.",
+    "pdfFileName": "relatorio-trauma",
+    "queryDentist": "dentist",
+    "queryEmergency": "UPA hospital emergency"
+  },
+  "pdf": {
+    "title": "RELATÓRIO DE TRAUMA DENTÁRIO",
+    "subtitle": "SOS Dente - Avaliação de Emergência",
+    "generatedAt": "Gerado em: {{date}}",
+    "infoTitle": "INFORMAÇÕES DO TRAUMA",
+    "age": "Faixa Etária:",
+    "sex": "Sexo:",
+    "tooth": "Tipo de Dente:",
+    "trauma": "Tipo de Trauma:",
+    "time": "Tempo do Acidente:",
+    "attention": "Atenção:",
+    "location": "Local do Acidente:",
+    "notes": "Observações:",
+    "photosTitle": "FOTOS DO TRAUMA",
+    "photo": "Foto {{n}}",
+    "photoError": "Erro ao carregar",
+    "photoLimit": "Nota: Mostrando as primeiras {{max}} fotos de {{total}} total",
+    "footer1": "SOS Dente - Aplicativo de Emergência Odontológica",
+    "footer2": "Este relatório foi gerado automaticamente pelo aplicativo"
+  },
+  "emergency": {
+    "title": "🚨 Avaliação de Emergência",
+    "closeAria": "Fechar checklist",
+    "progress": "Pergunta {{current}} de {{total}}",
+    "backAria": "Voltar para pergunta anterior",
+    "back": "Voltar",
+    "warning": "<b>⚠️ Importante:</b> Esta avaliação é para orientação inicial. Em caso de dúvida, sempre procure atendimento médico.",
+    "q": {
+      "consciousness": "A criança está consciente e respondendo normalmente?",
+      "consciousness_yes": "Sim, está consciente",
+      "consciousness_no": "Não, está desacordada ou confusa",
+      "breathing": "A criança está respirando normalmente?",
+      "breathing_yes": "Sim, respiração normal",
+      "breathing_no": "Não, dificuldade para respirar",
+      "bleeding": "Há sangramento intenso na boca ou rosto?",
+      "bleeding_heavy": "Sim, sangramento intenso",
+      "bleeding_minor": "Não, apenas pequeno sangramento",
+      "bleeding_none": "Não há sangramento",
+      "vision": "A criança consegue enxergar normalmente?",
+      "vision_yes": "Sim, visão normal",
+      "vision_no": "Não, visão comprometida",
+      "trauma_type": "Que tipo de trauma ocorreu?",
+      "trauma_fall": "Queda ou batida na boca",
+      "trauma_car": "Acidente de carro ou moto",
+      "trauma_sport": "Trauma esportivo",
+      "trauma_violence": "Violência física"
+    },
+    "dentalTitle": "Problema Dental Identificado",
+    "dentalMessage": "Parece ser um trauma no dente. Vamos continuar com as perguntas sobre o dente.",
+    "dentalConfirm": "Iniciar Avaliação Dental",
+    "hospitalTitle": "Emergência Hospitalar Identificada",
+    "hospitalMessage": "Isso é uma emergência. Ligue 192 (SAMU) agora.",
+    "hospitalConfirm": "Ligar 192 (SAMU)"
+  },
+  "babyModal": {
+    "title": "Dente de Leite",
+    "alert": "Dente de leite: não recoloque na boca.",
+    "whatToDo": "O que fazer:",
+    "step1": "Limpe a região com água.",
+    "step2": "Procure um dentista logo.",
+    "reason": "Motivo: recolocar pode machucar o dente permanente que está nascendo."
+  },
+  "modal": {
+    "continueAssessment": "Continuar Avaliação"
+  },
+  "unknownModal": {
+    "title": "Precaução de Segurança",
+    "alert": "Não recoloque o dente na boca.",
+    "info": "Não se sabe se é de leite ou permanente.",
+    "step1": "Guarde em leite ou soro.",
+    "step2": "Vá ao dentista em até 30 minutos."
+  },
+  "storage": {
+    "subject": {
+      "tooth": "dente",
+      "fragment": "fragmento"
+    },
+    "dentistNowAvulsion": "Vá ao dentista agora (máx. 30 min).",
+    "dentistUrgent": "Procure um dentista com urgência.",
+    "dentistWithin30": "Vá ao dentista em até 30 minutos.",
+    "urgency": {
+      "veryUrgent": "MUITO URGENTE",
+      "urgent": "URGENTE",
+      "emergency": "EMERGÊNCIA"
+    },
+    "excellentTitle": "✅ EXCELENTE: Armazenamento Correto!",
+    "keepMilk": "Continue no leite (ou soro).",
+    "noWaterPaper": "Não troque por água nem papel.",
+    "goodTitle": "✅ BOM: Armazenamento Adequado!",
+    "salivaKeep": "Mantenha o {{subject}} na saliva, dentro de um copo.",
+    "salivaNotInMouth": "Não deixe o {{subject}} na boca da criança: ela pode engolir.",
+    "salivaInCup": "Se não tiver leite nem soro, peça para a pessoa cuspir em um copo e coloque o {{subject}} na saliva.",
+    "titleEmergency": "🚨 EMERGÊNCIA: Armazenamento Incorreto!",
+    "titleWarning": "⚠️ ATENÇÃO: Armazenamento Incorreto!",
+    "swapWater": "Troque a água por leite ou soro agora.",
+    "swapPaper": "Troque o papel/pano por leite ou soro agora.",
+    "unknownEmergency": "🚨 EMERGÊNCIA: Armazenamento Desconhecido!",
+    "unknownWarning": "⚠️ ATENÇÃO: Armazenamento Desconhecido!",
+    "putNow": "Coloque o {{subject}} agora em leite ou soro.",
+    "keepDoing": "Continue fazendo:",
+    "doNow": "O que fazer AGORA:",
+    "understood": "Entendi - Continuar"
+  },
+  "about": {
+    "title": "Sobre o SOS Dente",
+    "versionLabel": "Versão do App:",
+    "updateLabel": "Última Atualização:",
+    "developerLabel": "Desenvolvedor:",
+    "p1": "O SOS Dente é um aplicativo desenvolvido para auxiliar pais, professores e profissionais de saúde em situações de emergência envolvendo trauma dentário. Nosso objetivo é fornecer orientações rápidas e precisas para minimizar danos e maximizar as chances de sucesso no tratamento.",
+    "p2": "Este app foi criado com foco na acessibilidade e usabilidade, garantindo que qualquer pessoa possa utilizá-lo em momentos de necessidade.",
+    "whatsNew": "Novidades da versão {{version}} ({{date}})",
+    "v140": [
+      "Novo: o app agora também está disponível em inglês e espanhol. Toque na bandeira no topo da tela para trocar o idioma; o português continua sendo o idioma padrão."
+    ],
+    "v131": [
+      "Removida a orientação de guardar o dente na boca; a saliva agora deve ser cuspida em um copo, conforme a diretriz IADT 2020."
+    ],
+    "v130": [
+      "Seu progresso fica salvo neste aparelho por até 24 horas: se sair para o mapa ou para o relatório, você continua de onde parou.",
+      "Nova opção \"Não sei\" no tempo do acidente, em onde o dente foi guardado e na pergunta sobre dente mole.",
+      "O resumo mostra o tipo de trauma, com o nome técnico e o nome simples.",
+      "Textos de emergência mais curtos, com os passos numerados."
+    ],
+    "footer": "Desenvolvido com carinho para a comunidade",
+    "secret": "🎯 Acesso secreto ativado! Redirecionando..."
+  },
+  "install": {
+    "title": "Instalar SOS Dente",
+    "descriptionIos": "Toque em \"Como Instalar\" para ver as instruções",
+    "description": "Instale o app para acesso rápido e offline",
+    "howTo": "Como Instalar",
+    "install": "Instalar",
+    "dismiss": "Fechar",
+    "iosTitle": "Como Instalar no iPhone/iPad",
+    "ios1Title": "1. Toque no botão Compartilhar",
+    "ios1Text": "Localize o botão de compartilhar na barra de navegação do Safari",
+    "ios2Title": "2. Toque em \"Adicionar à Tela Inicial\"",
+    "ios2Text": "Role para baixo e selecione esta opção na lista",
+    "ios3Title": "3. Confirme a instalação",
+    "ios3Text": "Toque em \"Adicionar\" para finalizar",
+    "iosNote": "<b>Dica:</b> Após a instalação, o app aparecerá na sua tela inicial como um ícone normal e funcionará offline.",
+    "understood": "Entendi"
+  },
+  "error": {
+    "title": "Algo deu errado",
+    "message": "Ocorreu um erro inesperado. Tente voltar para a página inicial.",
+    "button": "Voltar ao início"
+  },
+  "update": {
+    "available": "Nova versão disponível! Recarregue a página para atualizar."
+  },
+  "image": {
+    "fallbackAlt": "Imagem {{type}}"
+  },
+  "faq": {
+    "back": "Voltar",
+    "title": "Dúvidas Frequentes",
+    "subtitle": "Encontre respostas rápidas para suas dúvidas sobre trauma dentário",
+    "searchPlaceholder": "Buscar por palavra-chave...",
+    "searchAria": "Buscar",
+    "emptyTitle": "Nenhuma pergunta encontrada",
+    "emptyText": "Tente usar outras palavras-chave para sua busca",
+    "keywords": "Palavras-chave:"
+  },
+  "privacy": {
+    "title": "Política de Privacidade",
+    "c": {
+      "s1Title": "📊 Coleta de Dados Anônimos",
+      "s1Text": "Para melhorar a qualidade do nosso serviço, coletamos dados anônimos que <b>NÃO identificam você pessoalmente</b>.",
+      "s2Title": "🔍 O que coletamos:",
+      "s2Items": [
+        "Como você usa o aplicativo",
+        "Tipo de trauma e faixa etária (sem identificação pessoal)",
+        "Tipo de dispositivo (para compatibilidade)"
+      ],
+      "s3Title": "🚫 O que NÃO coletamos:",
+      "s3Items": [
+        "Nome, CPF, telefone ou qualquer identificação pessoal",
+        "Localização precisa ou endereço IP",
+        "Local do acidente e observações que você digitar (ficam só no seu aparelho)",
+        "Fotos ou informações médicas específicas"
+      ],
+      "notice": "<b>Importante:</b> Este consentimento é necessário para o funcionamento completo do aplicativo. Você pode continuar usando o app mesmo sem aceitar.",
+      "more": "📋 VER MAIS DETALHES"
+    },
+    "f": {
+      "s1Text": "Para melhorar a qualidade do nosso serviço e monitorar o uso do aplicativo, coletamos dados anônimos que <b>NÃO identificam você pessoalmente</b>.",
+      "s2Title": "🔍 Dados Coletados",
+      "s2Items": [
+        "<b>Dados de uso:</b> Como você navega pelo aplicativo",
+        "<b>Informações do trauma:</b> Tipo de trauma, faixa etária (sem identificação pessoal)",
+        "<b>Dados técnicos:</b> Tipo de dispositivo, navegador (para compatibilidade)"
+      ],
+      "s3Title": "🚫 Dados NÃO Coletados",
+      "s3Items": [
+        "Nome, CPF, telefone ou qualquer identificação pessoal",
+        "Endereço IP ou localização precisa",
+        "Local do acidente e observações digitadas (ficam só no seu aparelho)",
+        "Fotos ou imagens pessoais",
+        "Histórico médico ou informações de saúde específicas"
+      ],
+      "s4Title": "🎯 Finalidade",
+      "s4Items": [
+        "Melhorar a qualidade do atendimento",
+        "Identificar padrões de trauma dental",
+        "Otimizar o aplicativo para diferentes dispositivos",
+        "Gerar estatísticas para pesquisa médica"
+      ],
+      "s5Title": "🛡️ Segurança",
+      "s5Text": "Todos os dados são armazenados de forma segura e criptografada. Você pode solicitar a exclusão dos seus dados a qualquer momento.",
+      "notice": "<b>Importante:</b> Este consentimento é necessário para o funcionamento completo do aplicativo. Você pode continuar usando o app mesmo sem aceitar, mas algumas funcionalidades podem ser limitadas.",
+      "less": "📋 VER MENOS"
+    },
+    "read": "Li e compreendi a política de privacidade",
+    "decline": "Recusar",
+    "accept": "Aceitar e Continuar"
+  }
+}

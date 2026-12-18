@@ -1,5 +1,7 @@
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { IconMenu2, IconX, IconQuestionMark, IconBook, IconInfoCircle, IconHome } from '@tabler/icons-react'
+import LanguageSwitcher from './LanguageSwitcher'
 
 interface HamburgerMenuProps {
   isOpen: boolean
@@ -9,6 +11,9 @@ interface HamburgerMenuProps {
 
 const HamburgerMenu = ({ isOpen, onToggle, onShowAbout }: HamburgerMenuProps) => {
   const navigate = useNavigate()
+  // O painel administrativo continua só em português: sem seletor de idioma ali
+  const showLanguageSwitcher = useLocation().pathname !== '/dashboard'
+  const { t } = useTranslation()
 
   const handleNavigate = (path: string) => {
     navigate(path)
@@ -22,10 +27,11 @@ const HamburgerMenu = ({ isOpen, onToggle, onShowAbout }: HamburgerMenuProps) =>
 
   return (
     <>
+      {showLanguageSwitcher && <LanguageSwitcher />}
       <button
         className="hamburger-button"
         onClick={onToggle}
-        aria-label="Abrir menu"
+        aria-label={t('menu.open')}
         aria-expanded={isOpen}
       >
         {isOpen ? <IconX size={24} /> : <IconMenu2 size={24} />}
@@ -35,11 +41,11 @@ const HamburgerMenu = ({ isOpen, onToggle, onShowAbout }: HamburgerMenuProps) =>
         <div className="hamburger-overlay" onClick={onToggle}>
           <div className="hamburger-menu" onClick={(e) => e.stopPropagation()}>
             <div className="hamburger-header">
-              <h3>Menu</h3>
+              <h3>{t('menu.title')}</h3>
               <button
                 className="hamburger-close"
                 onClick={onToggle}
-                aria-label="Fechar menu"
+                aria-label={t('menu.close')}
               >
                 <IconX size={20} />
               </button>
@@ -51,7 +57,7 @@ const HamburgerMenu = ({ isOpen, onToggle, onShowAbout }: HamburgerMenuProps) =>
                 onClick={() => handleNavigate('/')}
               >
                 <IconHome size={20} />
-                <span>Início</span>
+                <span>{t('menu.home')}</span>
               </button>
 
               <button
@@ -59,7 +65,7 @@ const HamburgerMenu = ({ isOpen, onToggle, onShowAbout }: HamburgerMenuProps) =>
                 onClick={() => handleNavigate('/faq')}
               >
                 <IconQuestionMark size={20} />
-                <span>Dúvidas Frequentes</span>
+                <span>{t('menu.faq')}</span>
               </button>
               
               <button
@@ -67,7 +73,7 @@ const HamburgerMenu = ({ isOpen, onToggle, onShowAbout }: HamburgerMenuProps) =>
                 onClick={() => handleNavigate('/ebook')}
               >
                 <IconBook size={20} />
-                <span>E-book</span>
+                <span>{t('menu.ebook')}</span>
               </button>
 
               <button
@@ -75,7 +81,7 @@ const HamburgerMenu = ({ isOpen, onToggle, onShowAbout }: HamburgerMenuProps) =>
                 onClick={handleShowAbout}
               >
                 <IconInfoCircle size={20} />
-                <span>Sobre</span>
+                <span>{t('menu.about')}</span>
               </button>
             </div>
           </div>

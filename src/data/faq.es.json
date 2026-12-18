@@ -1,0 +1,102 @@
+{
+  "faq": [
+    {
+      "id": 1,
+      "question": "¿Qué es el trauma dental?",
+      "answer": "El trauma dental es cualquier lesión que afecta a los dientes, las encías, los labios o los huesos de la boca. Puede ocurrir por caídas, accidentes deportivos, peleas u otros golpes en la zona de la cara.",
+      "keywords": [
+        "trauma",
+        "lesión",
+        "diente",
+        "encía",
+        "boca"
+      ]
+    },
+    {
+      "id": 2,
+      "question": "¿Cuáles son los lugares de mayor riesgo?",
+      "answer": "Los lugares más comunes de trauma dental son: escuelas, parques, canchas deportivas, piscinas, áreas de juego y durante actividades físicas sin la protección adecuada.",
+      "keywords": [
+        "escuela",
+        "parque",
+        "deporte",
+        "piscina",
+        "riesgo",
+        "lugar"
+      ]
+    },
+    {
+      "id": 3,
+      "question": "¿Cómo prevenir los traumas dentales?",
+      "answer": "Usa protectores bucales durante el deporte, evita morder objetos duros, mantén la casa segura para los niños y usa cinturones de seguridad y cascos cuando sea necesario.",
+      "keywords": [
+        "prevención",
+        "protector",
+        "seguridad",
+        "casco",
+        "cinturón"
+      ]
+    },
+    {
+      "id": 4,
+      "question": "¿Cuándo debo llamar al SAMU?",
+      "answer": "Llama al SAMU (192, servicio de emergencias médicas de Brasil) inmediatamente si hay: sangrado intenso, pérdida de conciencia, fracturas faciales, dificultad para respirar o tragar, o si el trauma es muy grave.",
+      "keywords": [
+        "SAMU",
+        "192",
+        "emergencia",
+        "sangrado",
+        "conciencia",
+        "fractura"
+      ]
+    },
+    {
+      "id": 5,
+      "question": "¿Qué seguimiento se necesita después de un trauma?",
+      "answer": "Después del trauma es fundamental: consulta con el dentista en un máximo de 24 h, exámenes radiográficos, seguimiento durante 6-12 meses, observación de los síntomas y volver al dentista si hay cambios.",
+      "keywords": [
+        "seguimiento",
+        "consulta",
+        "radiografía",
+        "síntomas",
+        "regreso"
+      ]
+    },
+    {
+      "id": 6,
+      "question": "Se cayó un diente de leche, ¿qué hago?",
+      "answer": "En dientes de leche avulsionados: no los vuelvas a colocar en la boca, controla el sangrado con gasa y lleva al niño al dentista de inmediato. Los dientes de leche no se reimplantan.",
+      "keywords": [
+        "diente de leche",
+        "avulsión",
+        "niño",
+        "sangrado",
+        "dentista"
+      ]
+    },
+    {
+      "id": 7,
+      "question": "¿Cómo guardar un diente roto?",
+      "answer": "Recoge todos los fragmentos, lávalos con agua limpia y guárdalos en leche, suero fisiológico o saliva (escupida en un vaso). No uses agua del grifo, alcohol ni jabón. Acude al dentista lo antes posible.",
+      "keywords": [
+        "fragmento",
+        "leche",
+        "suero",
+        "saliva",
+        "almacenamiento"
+      ]
+    },
+    {
+      "id": 8,
+      "question": "Se salió un diente permanente, ¿puedo volver a colocarlo?",
+      "answer": "Sí, en dientes permanentes: sujétalo por la corona (la parte blanca), enjuágalo rápidamente con agua (≤10 segundos) e intenta volver a colocarlo en su lugar. Si no puedes, guárdalo en leche/suero/saliva (escupida en un vaso) y acude al dentista en un máximo de 30 minutos.",
+      "keywords": [
+        "permanente",
+        "recolocar",
+        "corona",
+        "enjuague",
+        "30 minutos"
+      ]
+    }
+  ]
+}
